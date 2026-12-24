@@ -54,9 +54,13 @@ The project’s biggest challenges lay in data engineering: sourcing reliable ma
 
 ### LoL Champ Recommender
 
+- Technologies: Go, Wails, PostgreSQL, Python, OpenAI API, Riot Games API
 - GitHub: https://github.com/markjanzer/lol-champ-recommender
+- Status: in active development. I use it myself; there's no public release.
 
-No description or technology list is available. Show the title and link only.
+LoL Champ Recommender is a Windows app that follows the draft in a League of Legends game and recommends the best champion to pick, given the allies and enemies chosen so far. It takes item win rates and team composition into account, and I've been studying which items work better together than apart. An AI coach then suggests how to build and how to play the game out.
+
+The app is written in Go with Wails, which is like a Go version of Electron. The data comes from a crawler I wrote for the Riot API.
 
 ### The Linear Isomorphic Keyboard
 
