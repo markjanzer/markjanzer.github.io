@@ -47,7 +47,7 @@ This project combines many of my interests, chess, ranking, and spaced repetitio
 
 - Technologies: Python, OpenCV, computer vision
 - Website: https://chesstape.com
-- Status: in progress, not released yet. It is a separate product from Chess Ascent.
+- Status: in progress, with a waitlist open at chesstape.com. It is a separate product from Chess Ascent.
 
 ChessTape turns a video of an over-the-board chess game into the game's moves. You record the game on a phone, and a computer vision model reads the board and gives you the PGN, so you can replay, share and analyze the game afterwards.
 
