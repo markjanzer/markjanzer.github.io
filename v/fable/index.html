@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Janzer: software engineer in San Francisco (this will be on the test)</title>
+<meta name="description" content="Mark Janzer is a software engineer in San Francisco building his own products: chess training, ratings, spaced repetition and a keyboard. His homepage is a flashcard deck that schedules your next visit.">
+<link rel="alternate" type="application/rss+xml" title="Mark Janzer" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://markjanzer.com/">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="bar">
+  <a class="bar__name" href="#top">markjanzer.com</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#writing">Writing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <p class="bar__counts" data-counts aria-live="polite"></p>
+</header>
+
+<main id="top">
+
+  <!-- ───────────── Title card + reviewer ───────────── -->
+  <section class="hero" aria-label="Introduction">
+    <div class="card title-card">
+      <p class="card__top"><span class="card__no">Card 00 · Title card</span></p>
+      <h1>Mark Janzer</h1>
+      <p class="stamp-big" aria-hidden="true">This will be on the test</p>
+      <p class="lede">I’m a software engineer in San Francisco, building my own products. Several of them exist to make things stick: flashcards, chess drills, a tutor. So this homepage is a deck of cards, and it will schedule your next visit.</p>
+      <p class="hurry"><strong>In a hurry?</strong> Every card is face-up below. Go to
+        <a href="#projects">projects</a>, <a href="#writing">writing</a>, or write to
+        <a href="mailto:hello@markjanzer.com">hello@markjanzer.com</a>.
+        Code is on <a href="https://github.com/markjanzer">GitHub</a>.</p>
+    </div>
+
+    <div class="reviewer-wrap">
+      <section class="card reviewer" data-reviewer aria-label="Review session">
+        <p class="card__top">
+          <span class="card__no" data-r-kind>Review</span>
+          <span class="card__state" data-r-progress></span>
+        </p>
+        <div class="reviewer__face" data-r-face aria-live="polite">
+          <p class="reviewer__q">The review needs JavaScript. The cards below don’t.</p>
+        </div>
+        <div class="reviewer__controls" data-r-controls></div>
+        <div class="meter" aria-hidden="true"><span data-r-meter></span></div>
+      </section>
+      <p class="sticky">
+        <b>Devil’s advocate:</b> nobody needs to memorise a homepage.
+        <span>Granted. The quiz is optional, and it only checks whether you were paying attention.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────── About ───────────── -->
+  <section class="drawer" id="about" aria-labelledby="h-about">
+    <h2 class="drawer__label" id="h-about"><span>Drawer A</span> About</h2>
+
+    <div class="grid grid--about">
+      <article class="card card--wide" id="bio" data-card data-kind="About"
+        data-q="In one sentence: who am I, and what am I doing now?"
+        data-a="A full-stack software engineer in San Francisco, focused on building my own products.">
+        <p class="card__top"><span class="card__no"></span></p>
+        <h3>The short version</h3>
+        <p>I’m a full-stack software engineer with a strong product sense and a bias toward action. I’ve worked as a founding engineer and helped grow early-stage startups, building scalable, user-focused systems from the ground up.</p>
+        <p>I’m based in San Francisco and focused on building my own products. I’d love to hear from you if you want to use one, share an interest, or have thoughts on something I’ve written.</p>
+      </article>
+
+      <article class="card" id="monograph" data-card data-kind="Experience"
+        data-q="Which company was I the first engineer at?"
+        data-a="Monograph, from Nov 2019 to Oct 2023. Zero to $5M ARR, a Series B, and an engineering team that went from 1 to 25.">
+        <p class="card__top"><span class="card__no"></span></p>
+        <h3>Monograph</h3>
+        <p class="meta">Founding / Staff Engineer · Nov 2019 – Oct 2023 · San Francisco / Remote</p>
+        <p>First engineer, helping grow the company from zero to $5M ARR and a Series B raise. I wrote most of the early code, scaled the eng team from 1 to 25, and worked closely with leadership on architecture, hiring, and high-stakes technical decisions.</p>
+        <p class="tech">Rails · React · Next.js · Postgres</p>
+      </article>
+
+      <article class="card" id="dixon-moe" data-card data-kind="Experience"
+        data-q="Where did I work before Monograph, and on what?"
+        data-a="Dixon &amp; Moe, building custom CMS tools for clients like MIT Media Lab and Zahner.">
+        <p class="card__top"><span class="card__no"></span></p>
+        <h3>Dixon &amp; Moe</h3>
+        <p class="meta">Software Engineer · Jun 2016 – Nov 2019 · San Francisco</p>
+        <p>Built custom CMS tools for clients like MIT Media Lab and Zahner. Also contributed to the first version of Monograph’s website builder for architecture firms.</p>
+        <p class="tech">Rails · React</p>
+      </article>
+
+      <article class="card" id="friends" data-card data-kind="About"
+        data-q="According to my friends, what do I always play?"
+        data-a="Devil’s advocate. (Also: kind, curious, and looks up the answer to any question that comes up.)">
+        <p class="card__top"><span class="card__no"></span></p>
+        <h3>What friends would tell you</h3>
+        <p>That I’m kind and curious. That I always play devil’s advocate, which is why he has sticky notes on this page. And that I used to Google the answer to any question that came up, and now ask AI.</p>
+      </article>
+
+      <article class="card" id="picky" data-card data-kind="About"
+        data-q="What is the one thing I’m picky about?"
+        data-a="Christmas music. It needs to be good.">
+        <p class="card__top"><span class="card__no"></span></p>
+        <h3>The one thing I’m picky about</h3>
+        <p>Christmas music. It needs to be good, and there’s a lot more good pop than good Christmas music. I try hard not to be pretentious about music; this is the exception.</p>
+      </article>
+
+      <article class="card" id="lichess" data-card data-kind="About"
+        data-q="What’s my Lichess handle?"
+        data-a="pandabamboo. Anyone is welcome to challenge me.">
+        <p class="card__top"><span class="card__no"></span></p>
+        <h3>Chess</h3>
+        <p>I play on Lichess as <a href="https://lichess.org/@/pandabamboo">pandabamboo</a>, and anyone is welcome to challenge me.</p>
+        <table class="ratings">
+          <caption>Lichess, December 2026</caption>
+          <tbody>
+            <tr><th scope="row">Bullet</th><td>1563</td><td>5,787 games</td></tr>
+            <tr><th scope="row">Blitz</th><td>1805</td><td>3,041 games</td></tr>
+            <tr><th scope="row">Rapid</th><td>1981<abbr title="provisional">?</abbr></td><td>250 games</td></tr>
+            <tr><th scope="row">Puzzles</th><td>1996</td><td>1,746 puzzles</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────────── Projects ───────────── -->
+  <section class="drawer" id="projects" aria-labelledby="h-projects">
+    <h2 class="drawer__label" id="h-projects"><span>Drawer B</span> Projects</h2>
+
+    <!-- Featured projects: class "card--feature" -->
+    <div class="grid grid--feature">
+
+      <article class="card card--feature card--photo" id="chess-ascent" data-card data-kind="Project"
+        data-q="In Chess Ascent, what happens to a puzzle you get wrong?"
+        data-a="It’s saved automatically and comes back for review on a spaced-repetition schedule.">
+        <p class="card__top"><span class="card__no"></span></p>
+        <h3><a href="https://chessascent.com">Chess Ascent</a></h3>
+        <p>A personalized chess trainer. You solve puzzles matched to your strength, and the ones you fail are saved and come back on a spaced-repetition schedule. Ratings use Glicko-2, the same system Lichess uses, and the puzzles come from Lichess’s open database of 5.6 million positions, filtered down to 1.8 million good ones.</p>
+        <p>It combines chess, ranking and spaced repetition, building on Tidebook and LoL Pro Elo.</p>
+        <figure>
+          <a href="https://chessascent.com"><img src="chess-ascent.jpg" width="2260" height="1702" loading="lazy" alt="The Chess Ascent dashboard: puzzle rating 1933, a banner reading “1 Position Due for Review”, a mastery bar covering 169 puzzles, and a rating chart peaking at 1959."></a>
+          <figcaption>My own dashboard. Yes, this homepage borrowed its headline.</figcaption>
+        </figure>
+        <p class="tech">Vue 3 · TypeScript · Fastify · tRPC · PostgreSQL · Prisma · better-auth · FSRS · Glicko-2 · Tailwind CSS</p>
+        <p class="card__links"><a href="https://chessascent.com">chessascent.com</a></p>
+      </article>
+
+      <article class="card card--feature" id="chesstape" data-card data-kind="Project"
+        data-q="What goes into ChessTape, and what comes out?"
+        data-a="A phone video of an over-the-board chess game goes in. The game’s moves, as PGN, come out.">
+        <p class="card__top"><span class="card__no"></span><span class="tag">In progress</span></p>
+        <h3><a href="https://chesstape.com">ChessTape</a></h3>
+        <p>Turns a video of an over-the-board chess game into the game’s moves. Record the game on a phone, and a computer vision model reads the board and gives you the PGN, so you can replay, share and analyze it afterwards.</p>
+        <p>The waitlist is open.</p>
+        <p class="tech">Python · OpenCV · computer vision</p>
+        <p class="card__links"><a href="https://chesstape.com">chesstape.com</a></p>
+      </article>
+
+      <article class="card card--feature" id="lol-pro-elo" data-card data-kind="Project"
+        data-q="LoL Pro Elo applies Elo ratings to what?"
+        data-a="Professional League of Legends teams across the major regions, tracked over time. It was inspired by FiveThirtyEight’s Elo sports rankings.">
+        <p class="card__top"><span class="card__no"></span><span class="tag">Launched</span></p>
+        <h3><a href="https://www.lolproelo.com/">LoL Pro Elo</a></h3>
+        <p>Charts the changing strength of professional League of Legends teams across the major regions. Inspired by FiveThirtyEight’s Elo sports rankings, it pulls match data from public APIs and lets you explore Elo over time, compare teams across seasons, and dig into a single season.</p>
+        <p>The Elo model was the easy part. The work was the data: finding reliable match results, normalizing them across regions and seasons, and keeping it all updating on its own.</p>
+        <p class="tech">Rails · React · PostgreSQL · Chart.js · Sidekiq · TailwindCSS</p>
+        <p class="card__links"><a href="https://www.lolproelo.com/">lolproelo.com</a></p>
+      </article>
+
+      <article class="card card--feature" id="lol-champ-recommender" data-card data-kind="Project"
+        data-q="What does LoL Champ Recommender watch, and what does it tell you?"
+        data-a="It follows the draft and recommends the best champion to pick, given the allies and enemies chosen so far.">
+        <p class="card__top"><span class="card__no"></span><span class="tag">Private, in development</span></p>
+        <h3>LoL Champ Recommender</h3>
+        <p>A Windows app that follows the draft in a League of Legends game and recommends the best champion to pick, given the allies and enemies chosen so far. It takes item win rates and team composition into account, and I’ve been studying which items work better together than apart. An AI coach then suggests how to build and how to play the game out.</p>
+        <p>Written in Go with Wails, which is like a Go version of Electron. The data comes from a crawler I wrote for the Riot API. I use it myself; there’s no public release.</p>
+        <p class="tech">Go · Wails · PostgreSQL · Python · OpenAI API · Riot Games API</p>
+      </article>
+
+      <article class="card card--feature" id="linear-isomorphic-keyboard" data-card data-kind="Project"
+        data-q="What does the Linear Isomorphic Keyboard rearrange, and how did I test it?"
+        data-a="The piano keyboard, into a simpler layout. I built a physical prototype from 3D-printed parts and pieces of another keyboard.">
+        <p class="card__top"><span class="card__no"></span></p>
+        <h3><a href="https://www.likybd.com/">The Linear Isomorphic Keyboard</a></h3>
+        <p>A simplified take on the piano keyboard: a rearranged layout that might make learning and playing more intuitive. To test it I built a physical prototype from 3D-printed components and parts of another keyboard, and I’ve been practicing on both layouts to compare them.</p>
+        <p>The site logs and reviews my practice sessions. It’s part journal, part prototype companion.</p>
+        <p class="tech">Rails · Turbo · Stimulus · PostgreSQL · TailwindCSS</p>
+        <p class="card__links"><a href="https://www.likybd.com/">likybd.com</a></p>
+      </article>
+
+    </div>
+
+    <!-- Smaller projects: plain "card" -->
+    <h3 class="subhead">Further back in the drawer</h3>
+    <div class="grid grid--minor">
+
+      <article class="card" id="tidebook" data-card data-kind="Project"
+        data-q="Which scheduling algorithm did I implement from scratch in Go for Tidebook?"
+        data-a="FSRS, the Free Spaced Repetition Scheduler. A small version of it is scheduling this card.">
+        <p class="card__top"><span class="card__no"></span><span class="tag">Runs locally</span></p>
+        <h3>Tidebook</h3>
+        <p>A lightweight spaced-repetition flashcard app, inspired by Anki and my desire to actually retain what LLMs were teaching me. At its core is a Go implementation of <a href="https://github.com/open-spaced-repetition/fsrs4anki">the Free Spaced Repetition Scheduler</a>, which I built from scratch. My first full web app in Go.</p>
+        <p class="tech">Golang · HTMX · PostgreSQL · TailwindCSS</p>
+      </article>
+
+      <article class="card" id="rap-analysis" data-card data-kind="Project"
+        data-q="In my rap notation, what do spacing, bold text and color each show?"
+        data-a="Spacing shows timing, bold shows emphasis, and color shows the rhyme scheme.">
+        <p class="card__top"><span class="card__no"></span><span class="tag">Archived</span></p>
+        <h3><a href="https://github.com/markjanzer/rap-analysis">Rap Analysis</a></h3>
+        <p>A college research project on the musical structure of rap lyrics. I developed a notation that uses spacing for timing, bold for emphasis and color for rhyme, built a tool for transcribing verses into it, and presented the work at a musicology conference in Oregon. The code isn’t great, to say the least. I’m still proud of it.</p>
+        <p class="tech">Rails · jQuery</p>
+        <p class="card__links"><a href="https://github.com/markjanzer/rap-analysis">Code on GitHub</a></p>
+      </article>
+
+      <article class="card" id="hone" data-card data-kind="Project"
+        data-q="What is hone?"
+        data-a="A learning app I’m building. You bring your own model, and it builds a curriculum, tutors you through it and tests your understanding.">
+        <p class="card__top"><span class="card__no"></span><span class="tag">Coming soon</span></p>
+        <h3>hone</h3>
+        <p>A learning app I’m building. You bring your own model, and it builds a curriculum, tutors you through it and tests your understanding. Coming soon at hone.study.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ───────────── Writing ───────────── -->
+  <section class="drawer" id="writing" aria-labelledby="h-writing">
+    <h2 class="drawer__label" id="h-writing"><span>Drawer C</span> Writing</h2>
+    <p class="sticky sticky--inline">
+      <b>Devil’s advocate:</b> you could just read the posts.
+      <span>Please do. Newest first. There’s an <a href="/feed.xml">RSS feed</a> too.</span>
+    </p>
+
+    <div class="grid grid--posts">
+
+      <article class="card card--post" id="post-scaling-the-model" data-card data-kind="Post"
+        data-q="Rank Stockfish, Leela and DeepMind’s searchless transformer by model strength, then by playing strength. What happens?"
+        data-a="The order reverses. The strongest model finishes last, because depth of search beats raw model strength for the same compute.">
+        <p class="card__top"><span class="card__no"></span><time datetime="2026-05-06">6 May 2026</time></p>
+        <h3><a href="/2026/05/06/scaling-the-model-isnt-enough.html">Scaling the model isn’t enough: A lesson from chess engines</a></h3>
+        <p>The neural net inside the strongest chess engine in the world is wide, shallow, and beatable on its own. What thirty years of computer chess says about where reasoning models are heading.</p>
+      </article>
+
+      <article class="card card--post" id="post-terrible-game-designer" data-card data-kind="Post"
+        data-q="Game designers build reward loops with the structure OCR. What does it stand for?"
+        data-a="Objective, Challenge, Reward.">
+        <p class="card__top"><span class="card__no"></span><time datetime="2026-03-06">6 March 2026</time></p>
+        <h3><a href="/2026/03/06/youre-a-terrible-game-designer.html">You’re A Terrible Game Designer</a></h3>
+        <p>Why so many of us end up better at video games than at piano, and how to design practice you’ll want to come back to tomorrow. Don’t hate the player, change the game.</p>
+      </article>
+
+      <article class="card card--post" id="post-burrito" data-card data-kind="Post"
+        data-q="Before acting on a strong emotional thought, what experiment do I suggest running?"
+        data-a="Generate the same thought again on purpose, a little later, and see whether the feeling is the same.">
+        <p class="card__top"><span class="card__no"></span><time datetime="2026-02-19">19 February 2026</time></p>
+        <h3><a href="/2026/02/19/dont-change-your-life-over-a-burrito.html">Don’t change your life over a burrito</a></h3>
+        <p>Did the thought cause the feeling, or did the feeling cause the thought? A small experiment, with help from Lisa Feldman Barrett, the Buddhist idea of dukkha, and an entire super burrito.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ───────────── Contact ───────────── -->
+  <section class="drawer" id="contact" aria-labelledby="h-contact">
+    <h2 class="drawer__label" id="h-contact"><span>Drawer D</span> Contact</h2>
+    <article class="card card--contact" id="email" data-card data-kind="Contact"
+      data-q="Last one. What’s my email address?"
+      data-a="hello@markjanzer.com">
+      <p class="card__top"><span class="card__no"></span></p>
+      <h3>Write to me</h3>
+      <p class="email"><a href="mailto:hello@markjanzer.com">hello@markjanzer.com</a></p>
+      <p>Good reasons to write: you want to use something I’ve made, you share an interest and want to trade ideas, or you have feedback on something I wrote. I’m heads-down on my own projects, so I’m not looking for work.</p>
+      <ul class="elsewhere">
+        <li><a href="https://github.com/markjanzer">GitHub</a></li>
+        <li><a href="https://lichess.org/@/pandabamboo">Challenge me on Lichess</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>How the scheduling works: each time you grade a card, a small FSRS-style scheduler (the algorithm in Tidebook and Chess Ascent) picks the card’s next due date and stamps it on the slip. It all stays in this browser’s local storage.</p>
+  <p><button type="button" class="linkish" data-reset>Forget my progress</button></p>
+  <p class="foot__sig">Mark Janzer · San Francisco</p>
+</footer>
+
+<script src="deck.js"></script>
+<script src="/assets/versions.js"></script>
+</body>
+</html>

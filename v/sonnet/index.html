@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Janzer, with objections from the devil’s advocate</title>
+<meta name="description" content="Mark Janzer is a software engineer in San Francisco building his own products: Chess Ascent, ChessTape, LoL Pro Elo and more. Every claim comes with a devil’s advocate.">
+<link rel="alternate" type="application/rss+xml" title="Mark Janzer" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#writing">Writing</a>
+    <a href="mailto:hello@markjanzer.com">Email</a>
+    <a href="https://github.com/markjanzer">GitHub</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="fetch">Fetch the glass</button>
+    <button type="button" id="all" role="switch" aria-checked="false"><i aria-hidden="true"></i> Devil’s side</button>
+  </div>
+</header>
+<main id="main">
+  <article class="case hero">
+    <div class="face mark">
+      <div class="who">
+        <h1>Mark <br>Janzer</h1>
+        <p class="lede">Software engineer in San Francisco, building my own products.</p>
+        <p class="premise">My friends say I always play devil’s advocate. So the devil gets a turn here: everything on this page has another side.</p>
+        <p class="quick"><a class="solid" href="#projects">See what I’ve built</a> <a href="mailto:hello@markjanzer.com">hello@markjanzer.com</a></p>
+      </div>
+      <div class="home" aria-hidden="true"></div>
+    </div>
+    <div class="face devil" inert>
+      <div class="who">
+        <p class="big">A man with <br>a website.</p>
+        <p class="obj">And he would like your attention.</p>
+        <p class="ans"><b>In Mark’s defense</b> He also brought things you can try.</p>
+      </div>
+      <div class="home"><p class="peek">Says <br>who?</p></div>
+    </div>
+  </article>
+  <article class="case bio">
+    <div class="face mark">
+      <h2>About</h2>
+      <p class="large">I’m a full-stack software engineer with a strong product sense and a bias toward action.</p>
+      <p>I’ve worked as a founding engineer and helped grow early-stage startups, building scalable, user-focused systems from the ground up. Now I’m focused on building my own products.</p>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">“Strong product sense.” Doesn’t everyone say that?</p>
+      <p class="ans"><b>In Mark’s defense</b> Fair. So skip the claim and try the products.</p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="the bio"><span>Object!</span></button>
+  </article>
+  <article class="case lichess">
+    <div class="face mark">
+      <h2>Play me at chess</h2>
+      <p>I’m <code>pandabamboo</code> on Lichess. Anyone is welcome.</p>
+      <dl class="ratings">
+        <div><dt>Bullet</dt><dd>1563</dd></div>
+        <div><dt>Blitz</dt><dd>1805</dd></div>
+        <div><dt>Rapid</dt><dd>1981<sup>?</sup></dd></div>
+        <div><dt>Puzzles</dt><dd>1996</dd></div>
+      </dl>
+      <p class="fine">December 2026. Rapid is still provisional.</p>
+      <p class="go"><a href="https://lichess.org/@/pandabamboo">Challenge pandabamboo</a></p>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">That 1981 has a question mark on it.</p>
+      <p class="ans"><b>In Mark’s defense</b> Only 250 rapid games so far. Help settle it.</p>
+      <p class="go"><a href="https://lichess.org/@/pandabamboo">Challenge pandabamboo</a></p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="the chess ratings"><span>Object!</span></button>
+  </article>
+  <article class="case heading" id="projects">
+    <div class="face mark"><h2>Things I’ve built</h2></div>
+    <div class="face devil" inert><p class="big">Or things <br>he’s started?</p></div>
+  </article>
+  <article class="case project lead">
+    <div class="face mark"><figure><img src="chess-ascent.jpg" width="1400" height="1054" alt="Chess Ascent dashboard showing a puzzle rating of 1933, mastery progress, a rating chart and a 14 day streak"><figcaption>The numbers shown are my own puzzle stats.</figcaption></figure>
+      <div class="words">
+      <h3>Chess Ascent</h3>
+      <p class="line">Miss a puzzle and it comes back until you get it.</p>
+      <p>A chess trainer that matches puzzles to your level with Glicko-2, saves the ones you fail and schedules them with spaced repetition. The puzzles are filtered from Lichess’s open database down to 1.8 million.</p>
+      <p class="tech">Vue 3, TypeScript, Fastify, tRPC, PostgreSQL, Prisma, better-auth, FSRS, Glicko-2, Tailwind CSS</p>
+      <p class="go"><a href="https://chessascent.com">Try Chess Ascent</a></p>
+      </div>
+    </div>
+    <div class="face devil" inert><figure><img src="chess-ascent.jpg" width="1400" height="1054" alt="" data-alt="Chess Ascent dashboard showing a puzzle rating of 1933, mastery progress, a rating chart and a 14 day streak"><figcaption>The numbers shown are my own puzzle stats.</figcaption></figure>
+      <div class="words">
+      <p class="obj">Lichess already has free puzzles.</p>
+      <p class="ans"><b>In Mark’s defense</b> It does, and these come from its open database. The difference is that the ones you miss don’t get to disappear.</p>
+      <p class="go"><a href="https://chessascent.com">Try Chess Ascent</a></p>
+    </div></div>
+    <button class="object" type="button" aria-pressed="false" data-about="Chess Ascent"><span>Object!</span></button>
+  </article>
+  <article class="case project half">
+    <div class="face mark">
+      <div class="words">
+      <h3>ChessTape</h3>
+      <p class="line">Film a game on a real board, get the moves.</p>
+      <p>Record an over-the-board game on your phone. A computer vision model reads the board and gives you the PGN, so you can replay, share and analyze it.</p>
+      <p class="status">In progress. Separate from Chess Ascent.</p><p class="tech">Python, OpenCV, computer vision</p>
+      <p class="go"><a href="https://chesstape.com">Join the ChessTape waitlist</a></p>
+      </div>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">You can’t use it yet.</p>
+      <p class="ans"><b>In Mark’s defense</b> True. It’s still in progress, and the waitlist is open.</p>
+      <p class="go"><a href="https://chesstape.com">Join the ChessTape waitlist</a></p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="ChessTape"><span>Object!</span></button>
+  </article>
+  <article class="case project half">
+    <div class="face mark">
+      <div class="words">
+      <h3>LoL Pro Elo</h3>
+      <p class="line">Who’s really the strongest pro League team?</p>
+      <p>Elo ratings for professional League of Legends teams across major regions, inspired by FiveThirtyEight. Follow teams through the seasons and compare them.</p>
+      <p class="status">Launched and working.</p><p class="tech">Rails, React, PostgreSQL, Chart.js, Sidekiq, TailwindCSS</p>
+      <p class="go"><a href="https://www.lolproelo.com/">See the rankings</a></p>
+      </div>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">A rating is just an opinion with a number on it.</p>
+      <p class="ans"><b>In Mark’s defense</b> It’s an opinion worked out from match results, updated automatically. Go argue with the graph.</p>
+      <p class="go"><a href="https://www.lolproelo.com/">See the rankings</a></p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="LoL Pro Elo"><span>Object!</span></button>
+  </article>
+  <article class="case project half">
+    <div class="face mark">
+      <div class="words">
+      <h3>LoL Champ Recommender</h3>
+      <p class="line">A second opinion during the draft.</p>
+      <p>A Windows app that follows a League draft and recommends a champion from the allies, enemies, item win rates and team composition. An AI coach suggests how to build and play it out.</p>
+      <p class="status">In development. No public release, private code.</p><p class="tech">Go, Wails, PostgreSQL, Python, OpenAI API, Riot Games API</p>
+      
+      </div>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">You can’t download it. You can’t read the code either.</p>
+      <p class="ans"><b>In Mark’s defense</b> Both true. It’s in active development, and for now Mark is the user. If it sounds useful, tell him.</p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="LoL Champ Recommender"><span>Object!</span></button>
+  </article>
+  <article class="case project half">
+    <div class="face mark">
+      <div class="words">
+      <h3>The Linear Isomorphic Keyboard</h3>
+      <p class="line">What if the piano were laid out more simply?</p>
+      <p>A redesigned keyboard meant to be easier to learn and play. I built a physical prototype with 3D-printed parts, and the site logs my practice on it and on a normal keyboard.</p>
+      <p class="tech">Rails, Turbo, Stimulus, PostgreSQL, TailwindCSS</p>
+      <p class="go"><a href="https://www.likybd.com/">Visit likybd.com</a></p>
+      </div>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">The piano already comes with a keyboard.</p>
+      <p class="ans"><b>In Mark’s defense</b> That’s the part being questioned. Mark practices on both to see how they compare.</p>
+      <p class="go"><a href="https://www.likybd.com/">Visit likybd.com</a></p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="The Linear Isomorphic Keyboard"><span>Object!</span></button>
+  </article>
+  <article class="case project small">
+    <div class="face mark">
+      <div class="words">
+      <h3>Tidebook</h3>
+      <p class="line">Flashcards so what LLMs teach me sticks.</p>
+      <p>A spaced repetition app inspired by Anki, with my own Go implementation of <a href="https://github.com/open-spaced-repetition/fsrs4anki">FSRS</a>. Runs locally for now.</p>
+      <p class="tech">Golang, HTMX, PostgreSQL, TailwindCSS</p>
+      
+      </div>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">Anki exists.</p>
+      <p class="ans"><b>In Mark’s defense</b> It was the inspiration. This one was a way to build a first full web app in Go, scheduler and all.</p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="Tidebook"><span>Object!</span></button>
+  </article>
+  <article class="case project small">
+    <div class="face mark">
+      <div class="words">
+      <h3>Rap Analysis</h3>
+      <p class="line">A way to write down how a verse moves.</p>
+      <p>Built for a college research grant: a notation where spacing shows timing, bold shows accent and color shows rhyme. I presented it at a musicology conference in Oregon.</p>
+      <p class="status">Archived.</p><p class="tech">Rails, JQuery</p>
+      <p class="go"><a href="https://github.com/markjanzer/rap-analysis">Read the code anyway</a></p>
+      </div>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">The code isn’t great.</p>
+      <p class="ans"><b>In Mark’s defense</b> Mark said that first. He’s still proud of the work.</p>
+      <p class="go"><a href="https://github.com/markjanzer/rap-analysis">Read the code anyway</a></p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="Rap Analysis"><span>Object!</span></button>
+  </article>
+  <article class="case project small">
+    <div class="face mark">
+      <div class="words">
+      <h3>hone</h3>
+      <p class="line">Bring your own model and learn something.</p>
+      <p>A learning app that builds you a curriculum, tutors you through it and tests your understanding. Coming soon at hone.study.</p>
+      <p class="tech">Coming soon</p>
+      
+      </div>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">Can’t you just ask the AI?</p>
+      <p class="ans"><b>In Mark’s defense</b> You can, and friends will tell you Mark does. hone adds the curriculum and the test.</p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="hone"><span>Object!</span></button>
+  </article>
+  <article class="case heading" id="writing">
+    <div class="face mark"><h2>Things I’ve written</h2></div>
+    <div class="face devil" inert><p class="big">Unsolicited <br>opinions.</p></div>
+  </article>
+  <article class="case post">
+    <div class="face mark">
+      <time datetime="2026-05-06">May 6, 2026</time>
+      <div><h3><a href="/2026/05/06/scaling-the-model-isnt-enough.html">Scaling the model isn’t enough: A lesson from chess engines</a></h3>
+      <p>The strongest chess engine runs on a small, shallow network, and I can beat it. What that says about bigger models.</p></div>
+    </div>
+    <div class="face devil" inert>
+      <time datetime="2026-05-06">May 6, 2026</time>
+      <div><p class="obj">Surely a big enough model learns to search by itself.</p>
+      <p class="ans"><b>From the post</b> Maybe in principle. With the compute you actually have, search keeps winning. <a href="/2026/05/06/scaling-the-model-isnt-enough.html">Read “Scaling the model isn’t enough: A lesson from chess engines”</a></p></div>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="Scaling the model isn’t enough: A lesson from chess engines"><span>Object!</span></button>
+  </article>
+  <article class="case post">
+    <div class="face mark">
+      <time datetime="2026-03-06">March 6, 2026</time>
+      <div><h3><a href="/2026/03/06/youre-a-terrible-game-designer.html">You’re A Terrible Game Designer</a></h3>
+      <p>Why it’s easier to get good at video games than at piano, and how to design practice you’ll come back to.</p></div>
+    </div>
+    <div class="face devil" inert>
+      <time datetime="2026-03-06">March 6, 2026</time>
+      <div><p class="obj">If you liked piano, you’d just practice.</p>
+      <p class="ans"><b>From the post</b> Or the practice is a boss fight with no checkpoints. Shrink the reward loop. <a href="/2026/03/06/youre-a-terrible-game-designer.html">Read “You’re A Terrible Game Designer”</a></p></div>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="You’re A Terrible Game Designer"><span>Object!</span></button>
+  </article>
+  <article class="case post">
+    <div class="face mark">
+      <time datetime="2026-02-19">February 19, 2026</time>
+      <div><h3><a href="/2026/02/19/dont-change-your-life-over-a-burrito.html">Don’t change your life over a burrito</a></h3>
+      <p>Did the thought cause the feeling, or the feeling cause the thought? A small experiment to run first.</p></div>
+    </div>
+    <div class="face devil" inert>
+      <time datetime="2026-02-19">February 19, 2026</time>
+      <div><p class="obj">A feeling is a feeling. Why cross-examine it?</p>
+      <p class="ans"><b>From the post</b> It might be the burrito. Check before you change anything big. <a href="/2026/02/19/dont-change-your-life-over-a-burrito.html">Read “Don’t change your life over a burrito”</a></p></div>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="Don’t change your life over a burrito"><span>Object!</span></button>
+  </article>
+  <article class="case heading">
+    <div class="face mark"><h2>Before this</h2></div>
+    <div class="face devil" inert><p class="big">Ancient <br>history.</p></div>
+  </article>
+  <article class="case job">
+    <div class="face mark">
+      <h3>Monograph</h3>
+      <p class="line">Founding/Staff Engineer</p>
+      <p class="tech">Nov 2019 – Oct 2023 · San Francisco / Remote</p>
+      <p>First engineer, helping grow the company from zero to $5M ARR and a Series B. Wrote most of the early code (Rails, React, Next.js, Postgres), scaled the eng team from 1 to 25, and worked closely with leadership on architecture, hiring and high-stakes technical decisions.</p>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">That ended in 2023. What have you done lately?</p>
+      <p class="ans"><b>In Mark’s defense</b> Scroll up.</p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="Monograph"><span>Object!</span></button>
+  </article>
+  <article class="case job">
+    <div class="face mark">
+      <h3>Dixon &amp; Moe</h3>
+      <p class="line">Software Engineer</p>
+      <p class="tech">Jun 2016 – Nov 2019 · San Francisco</p>
+      <p>Built custom CMS tools for clients like MIT Media Lab and Zahner (Rails, React). Also contributed to the first version of Monograph’s website builder for architecture firms.</p>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">Content management systems. Thrilling.</p>
+      <p class="ans"><b>In Mark’s defense</b> One of them led somewhere: the first version of Monograph’s website builder.</p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="Dixon and Moe"><span>Object!</span></button>
+  </article>
+  <article class="case xmas">
+    <div class="face mark">
+      <h2>One thing I’m picky about</h2>
+      <p class="large">Christmas music.</p>
+      <p>It needs to be good, and there’s a lot more good pop than good Christmas music. Otherwise I’m not very picky.</p>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">Sounds a bit pretentious.</p>
+      <p class="ans"><b>In Mark’s defense</b> He tries very hard not to be. This is the exception.</p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="Christmas music"><span>Object!</span></button>
+  </article>
+  <article class="case contact" id="contact">
+    <div class="face mark">
+      <h2>Write to me</h2>
+      <p class="mail"><a href="mailto:hello@markjanzer.com">hello@<wbr>markjanzer.com</a></p>
+      <p>Especially if you want to use something I’ve made, share an interest and want to trade ideas, or have thoughts on something I wrote.</p>
+      <p class="fine">I’m not looking for work. Only interesting part-time work might tempt me.</p>
+      <p class="go"><a href="https://github.com/markjanzer">GitHub</a> <a href="/feed.xml">RSS</a></p>
+    </div>
+    <div class="face devil" inert>
+      <p class="obj">What if you disagree with all of it?</p>
+      <p class="mail"><a href="mailto:hello@markjanzer.com?subject=Devil%E2%80%99s%20advocate">Then tell <wbr>him why.</a></p>
+      <p class="ans"><b>In Mark’s defense</b> He’d probably enjoy that.</p>
+    </div>
+    <button class="object" type="button" aria-pressed="false" data-about="getting in touch"><span>Object!</span></button>
+  </article>
+</main>
+<div id="glass" hidden>
+  <button type="button" class="lens" aria-label="Devil’s glass. Drag it, or move it with the arrow keys, to see the other side of anything."></button>
+  <span class="grip" aria-hidden="true">drag me onto anything</span>
+</div>
+<p class="sr" aria-live="polite" id="say"></p>
+<script src="app.js"></script>
+<script src="/assets/versions.js"></script>
+</body>
+</html>

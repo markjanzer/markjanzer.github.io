@@ -1,0 +1,163 @@
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:block}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
+
+:root{
+  --paper:#e9ebf2; --ink:#191423; --soft:#55506a; --rule:#c9ccda;
+  /* one color per vowel sound, the same everywhere on the page */
+  --ay:#ffc21a; --ee:#a9df35; --eh:#ff9ac8; --i:#4cc3ff; --o:#ff7a50;
+  --oo:#b8a0ff; --uh:#3ed3a3; --aw:#2746d8; --a:#c81e4e;
+  --steps:16;
+  --cell:calc(100vw / var(--steps));
+  --row:6.1vw;                 /* height of a bar */
+  --pad:calc(var(--cell) * .16);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
+a:hover{background:var(--ink);color:var(--paper);text-decoration-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:0;top:-5rem;z-index:20;background:var(--ink);color:var(--paper);padding:.8rem 1rem}
+.skip:focus{top:0}
+[hidden]{display:none!important}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;height:3.5rem;background:var(--ink);color:var(--paper);padding-left:var(--pad)}
+.top :focus-visible{outline-color:var(--ay);outline-offset:-3px}
+.top a{text-decoration:none;padding:.5rem .7rem}
+.top a:hover{background:var(--paper);color:var(--ink)}
+.top .me{font:800 1.05rem Anybody,sans-serif;padding-left:0;white-space:nowrap}
+.top .me:hover{background:none;color:var(--ay)}
+.top nav{display:flex;margin-left:auto}
+.top button{font:700 1rem "Hanken Grotesk",sans-serif;border:0;cursor:pointer;height:100%;padding:0 1.1rem;color:var(--ink)}
+.play{background:var(--ay);display:flex;align-items:center;gap:.7rem;margin-left:.7rem;min-width:11.5rem}
+.play:hover{background:var(--paper)}
+.beats{display:flex;gap:3px}
+.beats i{width:6px;height:18px;background:var(--ink);opacity:.3}
+.beats i.on{opacity:1}
+.only{margin-left:.7rem;white-space:nowrap}
+
+/* ---------- bars ---------- */
+.bar{display:block;font:800 1.6rem/1.2 Anybody,sans-serif;padding:.4rem var(--pad)}
+.bar.set{
+  display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));grid-auto-rows:var(--row);
+  padding:0;overflow:clip;font-size:calc(var(--row) * 1.08);line-height:var(--row);text-transform:uppercase;
+  /* a hairline on every beat */
+  background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/calc(var(--cell) * 4) 100%;
+  border-top:1px solid var(--rule);position:relative;
+}
+.bar.set + .bar.set{border-top-color:var(--paper)}
+.s{min-width:0;padding-left:calc(var(--pad) * .5);white-space:nowrap;font-weight:300;font-stretch:50%;user-select:none;-webkit-user-select:none;transition:opacity .2s}
+.s.hit{font-weight:850}
+.s b{display:inline-block;position:relative;top:.045em;font-weight:inherit;transform-origin:0 50%}
+.s[data-v]{cursor:pointer}
+.title .s[data-v]{cursor:inherit}
+.adlib{display:flex;align-items:center;min-width:0;padding-left:calc(var(--pad) * .5);font:italic 600 clamp(.72rem,1.25vw,1.35rem)/1 "Hanken Grotesk",sans-serif;text-transform:none;color:var(--soft)}
+.v-ay{background:var(--ay)}.v-ee{background:var(--ee)}.v-eh{background:var(--eh)}.v-i{background:var(--i)}.v-o{background:var(--o)}
+.v-oo{background:var(--oo)}.v-uh{background:var(--uh)}.v-aw{background:var(--aw);color:#fff}.v-a{background:var(--a);color:#fff}
+
+/* one vowel at a time */
+[data-only] .s,[data-only] .adlib{opacity:.16}
+[data-only] .s.keep{opacity:1}
+/* the syllable being played */
+.s.now,.adlib.now{background:var(--ink);color:var(--paper);opacity:1;transition:none}
+
+.hook{--row:7.4vw}
+
+/* measuring pass, see fit() in bars.js */
+.m50 .s b{font-stretch:50%!important;transform:none!important}
+.m100 .s b{font-stretch:100%!important;transform:none!important}
+.m150 .s b{font-stretch:150%!important;transform:none!important}
+
+/* ---------- plain text, hung on the beat lines ---------- */
+.intro,.about,.name,.contact,.next{padding-inline:var(--pad)}
+.intro{display:grid;grid-template-columns:1fr 1fr;padding:2.2rem 0 0}
+.intro>div{padding-inline:var(--pad);max-width:44rem}
+.intro p+p{margin-top:.8rem}
+.lead{font-size:1.45rem;line-height:1.35;font-weight:600;text-wrap:pretty}
+.how h2{font:800 1.45rem/1.35 Anybody,sans-serif}
+.keylabel{margin-top:1.1rem!important;font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:4px;margin-top:.5rem}
+.key button{font:800 1.05rem Anybody,sans-serif;border:0;color:var(--ink);padding:.6rem .8rem;min-height:44px;cursor:pointer}
+.key .v-aw,.key .v-a,.only.v-aw,.only.v-a{color:#fff!important}
+.key button:hover,.key button[aria-pressed=true]{background:var(--ink);color:var(--paper)!important}
+
+.head{font:300 clamp(2.2rem,5vw,5rem)/1 Anybody,sans-serif;font-stretch:150%;padding:clamp(4.5rem,9vw,9rem) var(--pad) 1.4rem}
+.verse{position:relative}
+.name{display:grid;grid-template-columns:3fr 1fr;align-items:baseline;padding-block:.5rem .6rem;padding-right:0}
+.name h3{font:850 clamp(1.35rem,2vw,2rem)/1.15 Anybody,sans-serif}
+.name>:last-child{justify-self:start;margin-left:var(--pad);font-weight:600}
+.about{padding-block:1.3rem 0}
+/* what it is on the left, its status and tools on beat three */
+.verse:not(.small):not(:has(figure)) .about{display:grid;grid-template-columns:1fr 1fr;padding-inline:0;grid-template-rows:auto 1fr}
+.verse:not(.small):not(:has(figure)) .about p{margin:0;padding-inline:var(--pad);grid-column:2}
+.verse:not(.small):not(:has(figure)) .about p:first-child{grid-column:1;grid-row:1/span 9}
+.about p{max-width:40rem;text-wrap:pretty}
+.about p+p{margin-top:.6rem}
+.verse:not(.small):not(:has(figure)) .about .tech:not(:nth-child(2)){margin-top:.6rem}
+.about .tech{font-size:.95rem;color:var(--soft)}
+article.verse{padding-bottom:clamp(3rem,5.5vw,5.5rem)}
+article figure{position:relative;margin:1.3rem 0 0 calc(50% + var(--pad));width:calc(50% - var(--pad) * 2)}
+article:has(figure){display:grid;grid-template-columns:1fr 1fr}
+article:has(figure)>*{grid-column:1/-1}
+article:has(figure)>.about{grid-column:1}
+article:has(figure)>figure{grid-column:2;width:auto;margin:1.3rem var(--pad) 0}
+img{display:block;width:100%;height:auto}
+figure a:hover{background:none}
+figcaption{margin-top:.4rem;font-size:.95rem;color:var(--soft)}
+
+/* the smaller projects: two half-size bars side by side */
+.b-sides{display:grid;grid-template-columns:1fr 1fr}
+.b-sides .verse{--cell:calc(50vw / var(--steps));--row:3.6vw;min-width:0}
+.b-sides .name{grid-template-columns:1fr auto;padding-right:var(--pad)}
+.b-sides .adlib{font-size:clamp(.7rem,.95vw,1.1rem)}
+@media (max-width:1100px){
+  .b-sides{grid-template-columns:1fr}
+  .b-sides .verse{--cell:calc(100vw / var(--steps));--row:6.1vw}
+}
+.next{max-width:46rem}
+
+.post .name a{text-decoration-thickness:2px}
+.title{display:block;text-decoration:none}
+.title:hover{background:none;color:inherit}
+.title:hover .s{background:var(--ink);color:var(--paper)}
+
+.outro{padding-bottom:8rem}
+.contact{padding-top:2.4rem}
+.contact p+p{margin-top:.7rem;max-width:36rem}
+.mail{font:850 clamp(1.45rem,5.6vw,5rem)/1.1 Anybody,sans-serif;font-stretch:75%;text-decoration-thickness:.07em}
+
+/* ---------- phones: each bar breaks in half, two beats per line ---------- */
+@media (max-width:760px){
+  :root{--steps:8;--row:12.5vw;--pad:4vw}
+  .hook{--row:13.5vw}
+  .s,.adlib{padding-left:.8vw}
+  .bar.set{border-top-color:var(--rule)!important}
+  .bar.set+.bar.set{border-top:2px solid var(--ink)!important}
+  .b-sides,.intro{grid-template-columns:1fr}
+  .intro{gap:2rem}
+  .b-sides .verse{--cell:calc(100vw / var(--steps));--row:12.5vw}
+  .name{grid-template-columns:1fr;gap:.1rem}
+  .b-sides .name{grid-template-columns:1fr}
+  .name>:last-child{margin-left:0}
+  .name a{padding-block:.35rem}
+  .verse:not(.small):not(:has(figure)) .about{display:block}
+  .verse:not(.small):not(:has(figure)) .about p+p{margin-top:.6rem}
+  article:has(figure){display:block}
+  article:has(figure)>figure{margin-inline:var(--pad)}
+  .top{flex-wrap:wrap;height:auto;padding-left:0}
+  .top .me{padding:.7rem var(--pad);margin-right:auto}
+  .top nav{order:5;width:100%;margin:0;justify-content:space-between;padding:0 calc(var(--pad) - .6rem);border-top:1px solid #4a4459}
+  .top nav a{padding:.6rem}
+  .top button{height:3rem;padding:0 .8rem;margin:0}
+  .play{min-width:9.6rem;gap:.5rem}
+  .top .only{order:6;width:100%;height:2.6rem}
+  html{scroll-padding-top:7rem}
+}
+@media (max-width:760px) and (max-height:500px){.top{position:static}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
