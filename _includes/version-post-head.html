@@ -1,0 +1,10 @@
+{%- comment -%}
+  Shared <head> tags for a post shown in one version's design. The canonical
+  address is the main post, so search engines treat these as copies of it.
+{%- endcomment -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ include.post.title | smartify | strip_html | escape_once }} | {{ site.title | escape }}</title>
+<meta name="description" content="{{ include.post.excerpt | strip_html | normalize_whitespace | truncate: 200 | escape_once }}">
+<link rel="canonical" href="{{ include.post.url | absolute_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="/feed.xml">

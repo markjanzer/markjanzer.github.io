@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Gives every post a page in each version of the site. Run it after adding a post.
+# The pages are empty: _config.yml sets their layout, and the layout finds the post by its URL.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for post in _posts/*.md; do
+  name=$(basename "$post" .md)
+  path="${name:0:4}/${name:5:2}/${name:8:2}/${name:11}.html"
+  for version in fable opus sonnet haiku fable-neutral sonnet-neutral haiku-neutral; do
+    page="v/$version/$path"
+    [ -e "$page" ] && continue
+    mkdir -p "$(dirname "$page")"
+    printf -- '---\n---\n' > "$page"
+    echo "added $page"
+  done
+done

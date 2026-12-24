@@ -34,6 +34,23 @@ plugins:
 collections:
   - projects
 
+# Each version of the homepage has its own post layout. _scripts/version-posts adds the pages.
+defaults:
+  - scope: { path: "v/fable/2*" }
+    values: { layout: "v-fable" }
+  - scope: { path: "v/opus/2*" }
+    values: { layout: "v-opus" }
+  - scope: { path: "v/sonnet/2*" }
+    values: { layout: "v-sonnet" }
+  - scope: { path: "v/haiku/2*" }
+    values: { layout: "v-haiku" }
+  - scope: { path: "v/fable-neutral/2*" }
+    values: { layout: "v-fable-neutral" }
+  - scope: { path: "v/sonnet-neutral/2*" }
+    values: { layout: "v-sonnet-neutral" }
+  - scope: { path: "v/haiku-neutral/2*" }
+    values: { layout: "v-haiku-neutral" }
+
 # Exclude from processing.
 # The following items will not be processed, by default.
 # Any item listed under the `exclude:` key here will be automatically added to

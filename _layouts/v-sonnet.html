@@ -1,0 +1,28 @@
+{%- assign home = "/v/sonnet/" -%}
+{%- assign post_url = page.url | replace_first: home, "/" -%}
+{%- assign post = site.posts | where: "url", post_url | first -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include version-post-head.html post=post %}
+</head>
+<body>
+<p><a href="{{ home }}">Mark Janzer</a></p>
+<main>
+  <article>
+    <h1>{{ post.title | smartify }}</h1>
+    <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+    {{ post.content }}
+  </article>
+  <h2>More writing</h2>
+  <ul>
+  {%- for other in site.posts -%}
+    {%- unless other.url == post.url %}
+    <li><a href="{{ home }}{{ other.url | remove_first: "/" }}">{{ other.title | smartify }}</a></li>
+    {%- endunless -%}
+  {%- endfor %}
+  </ul>
+</main>
+<script src="/assets/versions.js"></script>
+</body>
+</html>

@@ -1,24 +1,24 @@
-// Shared by every version of the homepage: the version switcher and analytics.
+// Shared by every version of the site: the version switcher and analytics.
 // To add a version, add it to GROUPS and put this script in its page.
 (function () {
   var PROMPTS = 'https://github.com/markjanzer/markjanzer.github.io/blob/main/_bench/prompts/';
   var GROUPS = [
     { title: 'Told to pick any direction', prompt: 'neutral.md', versions: [
-      { id: 'opus-neutral', url: '/', model: 'Opus', name: 'Try It Yourself', idea: 'Play with the ideas behind my projects.' },
-      { id: 'sonnet-neutral', url: '/v/sonnet-neutral/', model: 'Sonnet', name: 'Your Move', idea: 'Starts with a chess puzzle.' },
-      { id: 'fable-neutral', url: '/v/fable-neutral/', model: 'Fable', name: 'Scoresheet', idea: 'Laid out like a chess scoresheet.' },
-      { id: 'haiku-neutral', url: '/v/haiku-neutral/', model: 'Haiku', name: 'Field Notes', idea: 'A quiet working notebook.' }
+      { id: 'opus-neutral', url: '/', model: 'Opus 5.6', name: 'Try It Yourself', idea: 'Play with the ideas behind my projects.' },
+      { id: 'sonnet-neutral', url: '/v/sonnet-neutral/', model: 'Sonnet 5.6', name: 'Your Move', idea: 'Starts with a chess puzzle.' },
+      { id: 'fable-neutral', url: '/v/fable-neutral/', model: 'Fable 5.2', name: 'Scoresheet', idea: 'Laid out like a chess scoresheet.' },
+      { id: 'haiku-neutral', url: '/v/haiku-neutral/', model: 'Haiku 5.5', name: 'Field Notes', idea: 'A quiet working notebook.' }
     ] },
     { title: 'Told to be creative and quirky', prompt: 'bold.md', versions: [
-      { id: 'fable', url: '/v/fable/', model: 'Fable', name: 'Date Due', idea: 'Flashcards that schedule your next visit.' },
-      { id: 'haiku', url: '/v/haiku/', model: 'Haiku', name: 'Key Signature', idea: 'Every project is a key you can play.' },
-      { id: 'opus', url: '/v/opus/', model: 'Opus', name: 'Sixteen Bars', idea: 'A rap in the notation I made in college.' },
-      { id: 'sonnet', url: '/v/sonnet/', model: 'Sonnet', name: 'The Devil’s Glass', idea: 'A devil’s advocate objects to it all.' }
+      { id: 'fable', url: '/v/fable/', model: 'Fable 5.2', name: 'Date Due', idea: 'Flashcards that schedule your next visit.' },
+      { id: 'haiku', url: '/v/haiku/', model: 'Haiku 5.5', name: 'Key Signature', idea: 'Every project is a key you can play.' },
+      { id: 'opus', url: '/v/opus/', model: 'Opus 5.6', name: 'Sixteen Bars', idea: 'A rap in the notation I made in college.' },
+      { id: 'sonnet', url: '/v/sonnet/', model: 'Sonnet 5.6', name: 'The Devil’s Glass', idea: 'A devil’s advocate objects to it all.' }
     ] }
   ];
   var VERSIONS = GROUPS[0].versions.concat(GROUPS[1].versions);
 
-  if (location.hostname === 'markjanzer.com' || location.hostname === 'www.markjanzer.com') {
+  if (!window.plausible && (location.hostname === 'markjanzer.com' || location.hostname === 'www.markjanzer.com')) {
     window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments); };
     plausible.init = plausible.init || function (i) { plausible.o = i || {}; };
     plausible.init();
@@ -31,6 +31,9 @@
   var match = location.pathname.match(/^\/v\/([^/]+)/);
   var id = match ? match[1] : VERSIONS[0].id;
   var current = VERSIONS.filter(function (v) { return v.id === id; })[0] || VERSIONS[0];
+
+  // On a post, switching versions keeps you on that post.
+  var post = location.pathname.match(/\/(\d{4}\/\d\d\/\d\d\/[^/]+)$/);
 
   var host = document.createElement('div');
   var root = host.attachShadow({ mode: 'open' });
@@ -79,7 +82,7 @@
       var a = document.createElement('a');
       var b = document.createElement('b');
       var small = document.createElement('small');
-      a.href = v.url;
+      a.href = v.url + (post ? post[1] : '');
       if (v === current) a.setAttribute('aria-current', 'page');
       b.textContent = v.name;
       small.textContent = v.idea;
@@ -91,7 +94,7 @@
   });
 
   var button = root.querySelector('button');
-  button.textContent = 'Built by ' + current.model + '. See others';
+  button.textContent = 'Built by ' + current.model + ' (see others)';
 
   function toggle(open) {
     panel.hidden = !open;
