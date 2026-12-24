@@ -1,28 +1,88 @@
+{%- comment -%}
+  A post in the Sixteen Bars design. The title is also set as bars of rap, from
+  `bars` in the front matter of the post's page in v/opus/. Without `bars`, each
+  word of the title gets a step of its own. See _bench/results/opus/NOTES.md.
+{%- endcomment -%}
 {%- assign home = "/v/opus/" -%}
 {%- assign post_url = page.url | replace_first: home, "/" -%}
 {%- assign post = site.posts | where: "url", post_url | first -%}
+{%- assign others = site.posts | where_exp: "other", "other.url != post_url" -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 {% include version-post-head.html post=post %}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffc21a' d='M0 0h10v7H0z'/%3E%3Cpath fill='%23191423' d='M11 0h5v7h-5z'/%3E%3Cpath fill='%23ff7048' d='M0 8h4v8H0z'/%3E%3Cpath fill='%234cc3ff' d='M5 8h11v8H5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/v/opus/style.css">
+<link rel="stylesheet" href="/v/opus/post.css">
 </head>
-<body>
-<p><a href="{{ home }}">Mark Janzer</a></p>
-<main>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="me" href="{{ home }}">Mark Janzer</a>
+  <nav aria-label="Homepage sections">
+    <a href="{{ home }}#projects">Projects</a>
+    <a href="{{ home }}#writing">Writing</a>
+    <a href="{{ home }}#work">Work</a>
+    <a href="{{ home }}#email">Email</a>
+  </nav>
+  <button class="play" id="play" type="button" hidden><span class="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="play-label">Play the title</span></button>
+</header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main id="main">
   <article>
-    <h1>{{ post.title | smartify }}</h1>
-    <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-    {{ post.content }}
+    <header>
+      <div class="name">
+        <h1>{{ post.title | smartify | escape_once }}</h1>
+        <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      </div>
+      <div class="hook" data-track aria-hidden="true">
+        {%- if page.bars -%}
+          {%- for bar in page.bars %}
+        <p class="bar" data-bar="{{ bar | escape_once }}"></p>
+          {%- endfor -%}
+        {%- else %}
+        <p class="bar" data-words="{{ post.title | smartify | escape_once }}"></p>
+        {%- endif %}
+      </div>
+    </header>
+    <div class="prose" id="prose">
+{{ post.content }}
+    </div>
   </article>
-  <h2>More writing</h2>
-  <ul>
-  {%- for other in site.posts -%}
-    {%- unless other.url == post.url %}
-    <li><a href="{{ home }}{{ other.url | remove_first: "/" }}">{{ other.title | smartify }}</a></li>
-    {%- endunless -%}
-  {%- endfor %}
-  </ul>
+
+  <aside class="notes" aria-label="Email Mark">
+    <p class="bar" data-bar="got ^notes:o on a | ^post:o he ^wrote:o . | say ^where it went | ^wrong:aw - . .">Got notes on a post he wrote? Say where it went wrong.</p>
+    <p class="next"><a class="mail" href="mailto:hello@markjanzer.com">hello@markjanzer.com</a></p>
+  </aside>
+
+  {%- if others.size > 0 %}
+
+  <section aria-labelledby="h-more">
+    <h2 class="head" id="h-more">More writing</h2>
+    {%- for other in others limit: 3 %}
+    {%- assign other_url = other.url | replace_first: "/", home -%}
+    {%- assign other_page = site.pages | where: "url", other_url | first %}
+    <article class="verse post">
+      <div class="name"><h3><a href="{{ other_url }}">{{ other.title | smartify | escape_once }}</a></h3><time datetime="{{ other.date | date: "%Y-%m-%d" }}">{{ other.date | date: "%B %-d, %Y" }}</time></div>
+      <a class="title" href="{{ other_url }}" tabindex="-1" aria-hidden="true">
+        {%- if other_page.bars -%}
+          {%- for bar in other_page.bars %}
+        <span class="bar" data-bar="{{ bar | escape_once }}"></span>
+          {%- endfor -%}
+        {%- else %}
+        <span class="bar" data-words="{{ other.title | smartify | escape_once }}"></span>
+        {%- endif %}
+      </a>
+    </article>
+    {%- endfor %}
+    <p class="next"><a href="{{ home }}#writing">All posts</a></p>
+  </section>
+  {%- endif %}
 </main>
+<script src="/v/opus/post.js"></script>
+<script src="/v/opus/bars.js"></script>
 <script src="/assets/versions.js"></script>
 </body>
 </html>

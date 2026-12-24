@@ -1,28 +1,67 @@
 {%- assign home = "/v/haiku/" -%}
 {%- assign post_url = page.url | replace_first: home, "/" -%}
 {%- assign post = site.posts | where: "url", post_url | first -%}
+{%- assign notes = "C,D,E,G,A,C,D,E,G,A,C,D,E,G,A" | split: "," -%}
+{%- assign note = "C" -%}
+{%- for other in site.posts reversed -%}
+  {%- if other.url == post.url -%}
+    {%- assign note = notes[forloop.index0] -%}
+  {%- endif -%}
+{%- endfor -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 {% include version-post-head.html post=post %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v/haiku/post.css">
 </head>
-<body>
-<p><a href="{{ home }}">Mark Janzer</a></p>
-<main>
-  <article>
-    <h1>{{ post.title | smartify }}</h1>
-    <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-    {{ post.content }}
+<body class="post-page">
+<a class="skip" href="#main">Skip to article</a>
+
+<header class="top">
+  <a class="home" href="{{ home }}">Mark Janzer</a>
+  <span class="strip" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+  <article class="post">
+    <header class="plate">
+      <p class="note" aria-hidden="true">{{ note }}</p>
+      <div class="plate-text">
+        <time class="date" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+        <h1>{{ post.title | smartify }}</h1>
+      </div>
+    </header>
+
+    <div class="prose">
+      {{ post.content }}
+    </div>
   </article>
-  <h2>More writing</h2>
-  <ul>
-  {%- for other in site.posts -%}
-    {%- unless other.url == post.url %}
-    <li><a href="{{ home }}{{ other.url | remove_first: "/" }}">{{ other.title | smartify }}</a></li>
-    {%- endunless -%}
-  {%- endfor %}
-  </ul>
+
+  <nav class="more" aria-labelledby="more-title">
+    <h2 id="more-title">More writing</h2>
+    <ol class="keys">
+    {%- for other in site.posts reversed -%}
+      {%- unless other.url == post.url %}
+      <li>
+        <a class="key" href="{{ home }}{{ other.url | remove_first: "/" }}">
+          <span class="key-title">{{ other.title | smartify }}</span>
+          <time datetime="{{ other.date | date: "%Y-%m-%d" }}">{{ other.date | date: "%B %-d, %Y" }}</time>
+        </a>
+      </li>
+      {%- endunless -%}
+    {%- endfor %}
+    </ol>
+    <p class="back"><a href="{{ home }}">Back to the keyboard</a></p>
+  </nav>
 </main>
+
+<footer class="site-foot">
+  <p><a href="{{ home }}">Mark Janzer</a> &middot; <a href="{{ home }}#contact">Write to me</a> &middot; <a href="/feed.xml">RSS</a></p>
+</footer>
+
 <script src="/assets/versions.js"></script>
 </body>
 </html>

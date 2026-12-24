@@ -5,24 +5,76 @@
 <html lang="en">
 <head>
 {% include version-post-head.html post=post %}
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ home }}style.css">
+<link rel="stylesheet" href="{{ home }}post.css">
 </head>
-<body>
-<p><a href="{{ home }}">Mark Janzer</a></p>
-<main>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="name" href="{{ home }}">Mark Janzer</a>
+    <nav aria-label="Site">
+      <a href="{{ home }}#writing" aria-current="true">Writing</a>
+      <a href="{{ home }}#projects">Projects</a>
+      <a href="{{ home }}#about">About</a>
+      <a href="{{ home }}#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
   <article>
-    <h1>{{ post.title | smartify }}</h1>
-    <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-    {{ post.content }}
+    <header class="wrap post-head">
+      <p class="label"><time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%-d %b %Y" }}</time></p>
+      <h1>{{ post.title | smartify }}</h1>
+    </header>
+
+    <div class="wrap band post-band">
+      <div class="side">
+        <p class="side-link"><a href="{{ home }}#writing"><span aria-hidden="true">←</span> All writing</a></p>
+      </div>
+      <div class="prose">
+        {{ post.content }}
+      </div>
+    </div>
   </article>
-  <h2>More writing</h2>
-  <ul>
-  {%- for other in site.posts -%}
-    {%- unless other.url == post.url %}
-    <li><a href="{{ home }}{{ other.url | remove_first: "/" }}">{{ other.title | smartify }}</a></li>
-    {%- endunless -%}
-  {%- endfor %}
-  </ul>
+
+  {%- assign others = site.posts | where_exp: "other", "other.url != post.url" -%}
+  {%- if others.size > 0 %}
+  <section class="wrap band" aria-labelledby="h-more">
+    <div class="side">
+      <h2 id="h-more">More writing</h2>
+      <p class="side-link"><a href="{{ home }}#writing">All writing</a></p>
+      <p class="side-link"><a href="/feed.xml">RSS feed</a></p>
+    </div>
+    <ul class="posts more">
+      {%- for other in others limit: 6 %}
+      <li>
+        <a href="{{ home }}{{ other.url | remove_first: "/" }}">
+          <time datetime="{{ other.date | date: "%Y-%m-%d" }}">{{ other.date | date: "%-d %b %Y" }}</time>
+          <h3>{{ other.title | smartify }}</h3>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
 </main>
+
+<footer class="wrap foot post-foot">
+  <ul class="links">
+    <li><a href="{{ home }}">Home</a></li>
+    <li><a href="mailto:hello@markjanzer.com">Email</a></li>
+    <li><a href="https://github.com/markjanzer">GitHub</a></li>
+    <li><a href="/feed.xml">RSS</a></li>
+  </ul>
+  <p>Mark Janzer · San Francisco</p>
+</footer>
 <script src="/assets/versions.js"></script>
 </body>
 </html>

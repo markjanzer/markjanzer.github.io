@@ -1,6 +1,6 @@
 # Adding to this site
 
-The page is a rap written in a version of the notation Mark built in college (the Rap Analysis project). Spacing shows timing, bold shows emphasis, color shows rhyme, and bracketed ad-libs are the devil's advocate. The verses talk about Mark in the third person. The plain text is Mark, in the first person. Everything lives in `site/index.html`, `style.css` and `bars.js`. There is no build step.
+The page is a rap written in a version of the notation Mark built in college (the Rap Analysis project). Spacing shows timing, bold shows emphasis, color shows rhyme, and bracketed ad-libs are the devil's advocate. The verses talk about Mark in the third person. The plain text is Mark, in the first person. The homepage lives in `v/opus/`: `index.html`, `style.css` and `bars.js`. Those files have no build step of their own.
 
 ## Writing a bar
 
@@ -40,13 +40,28 @@ Say it out loud, then press "Play the page".
 
 ## Add a project
 
-Copy an `<article class="verse">` in `#projects`. Order: `.name` (the project in an `h3`, then a link or a short status), two bars, then `.about`. In `.about` the first paragraph says what it is; status and `.tech` follow and sit on the right. For a screenshot, copy the `<figure>` from Chess Ascent, put the image in `site/` and set its width, height and alt text.
+Copy an `<article class="verse">` in `#projects`. Order: `.name` (the project in an `h3`, then a link or a short status), two bars, then `.about`. In `.about` the first paragraph says what it is; status and `.tech` follow and sit on the right. For a screenshot, copy the `<figure>` from Chess Ascent, put the image in `v/opus/` and set its width, height and alt text.
 
 Smaller projects go in `.b-sides` with class `verse small`, one bar each. They sit two to a row. To demote a project, move it there and cut a bar.
 
 ## Add a post
 
-Copy an `<article class="verse post">` to the top of `#writing`. The real title goes in the `h3` link as written, with a `<time>` after it. Then set the title itself as one or two bars inside `<a class="title">` using `<span class="bar">`. Don't rewrite the title to make it rhyme. Color its strong vowels and use silence to phrase it. Finish with one or two plain sentences in `.about`. Use the root-relative post URL in both links.
+Copy an `<article class="verse post">` to the top of `#writing`. The real title goes in the `h3` link as written, with a `<time>` after it. Then set the title itself as one or two bars inside `<a class="title">` using `<span class="bar">`. Don't rewrite the title to make it rhyme. Color its strong vowels and use silence to phrase it. Finish with one or two plain sentences in `.about`. Link to the post's page in this version, `/v/opus/YYYY/MM/DD/name.html`, in both links.
+
+### The post's own page
+
+`_scripts/version-posts` creates an empty page for the post in `v/opus/`. Put the same bars in its front matter, so the title is set as rap there too:
+
+```yaml
+---
+bars:
+  - "^you're a ^ter- ri- | ble . ^game:ay . | de- ^sign:i - er | . . . (rude)"
+---
+```
+
+Use one list item per bar, always in double quotes. If you leave `bars` out, each word of the title gets its own step, with no rhyme colors. That works, but real bars look better.
+
+Nothing else needs writing. The layout is `_layouts/v-opus.html`, with `v/opus/post.css` and `v/opus/post.js` on top of the homepage's `style.css` and `bars.js`. It shows the three newest other posts, and the strip under the header fills in sixteen steps as you read.
 
 ## Leave alone
 

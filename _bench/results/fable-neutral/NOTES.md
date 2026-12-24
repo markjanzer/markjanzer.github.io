@@ -83,3 +83,16 @@ Rules of thumb:
 - Links to posts and `/feed.xml` are root-relative; the site's own files (`style.css`, images) are relative. Copy new images into `site/` and give screenshots `width`/`height` attributes.
 - Tone: first person, plain, a little dry. No personal-brand language, no photo of Mark as a hero image, nothing that reads as a pitch for hiring him.
 - Don't add facts that Mark hasn't supplied.
+
+## The post page
+
+Posts opened from this homepage are read in the same design. In the repo the homepage lives in `v/fable-neutral/` (the `site/` paths above mean that folder).
+
+- Layout: `_layouts/v-fable-neutral.html`. Styles: `v/fable-neutral/post.css`, loaded after the homepage's `style.css` and using its colour and font variables. No JavaScript of its own.
+- Adding a post needs **no change to the layout**. Add the post to `_posts/` as usual, add its stub page under `v/fable-neutral/YYYY/MM/DD/slug.html` the same way the existing three are set up, then add it to the homepage list as described in "Add a post", linking to `/v/fable-neutral/YYYY/MM/DD/slug.html`.
+- Everything on the post page comes from the post (title, date, content) or is fixed site chrome. Don't add per-post copy to the layout.
+- "More writing" lists the other posts automatically, newest first, up to six. "All writing" goes to the homepage's `#writing` section.
+- The small red numbers beside `##` headings are added by CSS, like move numbers on a scoresheet. They are decoration and not part of Mark's text. Only `##` headings are numbered; `###` and below are not.
+- Styled and tested: headings, bold, italics, links, lists, horizontal rules, blockquotes, inline code, code blocks, images, tables and footnotes. Wide code blocks and tables scroll sideways inside the column.
+- An image caption can be written as an italic line directly after the image in the same paragraph (`![alt](src)` followed by `*caption*`); it is set in the small mono style.
+- The bottom-right corner is kept clear for the version switcher: the footer text is left-aligned with empty space beneath it.

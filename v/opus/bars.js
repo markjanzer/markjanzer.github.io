@@ -186,6 +186,10 @@
 
   const playBtn = document.getElementById('play');
   const label = document.getElementById('play-label');
+  const idle = label.textContent;
+  // On a post, only the title is played, and the page stays where it is.
+  const solo = document.querySelector('[data-track]');
+  const track = solo ? bars.filter((x) => solo.contains(x.el)) : bars;
   const lamps = $('.beats i');
   let timer = 0, frame = 0, queue = [], lit = null, follow = true, wait = 0;
 
@@ -200,7 +204,7 @@
     light(null);
     lamps.forEach((l) => l.classList.remove('on'));
     live.forEach((n) => { try { n.stop(); } catch { /* already over */ } });
-    label.textContent = 'Play the page';
+    label.textContent = idle;
   }
   function show(bar) {
     if (!follow) return;
@@ -213,15 +217,15 @@
     timer = -1;
     try { await wake(); } catch { stop(); return; }
     if (timer !== -1) return;
-    follow = true;
+    follow = !solo;
     // Start with the first bar on screen, so it also works from halfway down.
     const from = document.querySelector('.top').offsetHeight - 10;
-    let b = scrollY < 80 ? 0 : bars.findIndex((x) => x.el.getBoundingClientRect().top > from);
+    let b = solo || scrollY < 80 ? 0 : track.findIndex((x) => x.el.getBoundingClientRect().top > from);
     if (b < 0) b = 0;
     let step = 0, t = ac.currentTime + 0.12;
     const tick = () => {
-      while (t < ac.currentTime + 0.25 && b < bars.length) {
-        const bar = bars[b], s = step, time = t + (s % 2 ? STEP * 0.14 : 0);
+      while (t < ac.currentTime + 0.25 && b < track.length) {
+        const bar = track[b], s = step, time = t + (s % 2 ? STEP * 0.14 : 0);
         if (s === 0 || s === 7 || s === 10) kick(time);
         if (s === 4 || s === 12) { hiss(time, 0.5, 0.17, 'bandpass', 1900); }
         if (s % 2 === 0) hiss(time, s % 4 === 2 ? 0.16 : 0.09, 0.05, 'highpass', 7500);
@@ -232,7 +236,7 @@
         t += STEP;
         if (++step === 16) { step = 0; b++; }
       }
-      if (b >= bars.length && t + 0.3 < ac.currentTime) stop();
+      if (b >= track.length && t + 0.3 < ac.currentTime) stop();
     };
     tick();
     timer = setInterval(tick, 60);
@@ -254,13 +258,14 @@
   for (const ev of ['wheel', 'touchmove']) addEventListener(ev, () => { follow = false; }, { passive: true });
   addEventListener('keydown', (e) => {
     if (/^(Arrow|Page|Home|End|Tab)/.test(e.key)) follow = false;
-    if (e.key === 'Escape') { if (timer) stop(); only(null); }
+    if (e.key === 'Escape') { if (timer) stop(); if (key) only(null); }
   });
 
   /* ---------- one vowel at a time ---------- */
 
   const chip = document.getElementById('only');
   const key = document.querySelector('.key');
+  if (!key) return;                      // posts have no vowel key
   let current = null;
   function only(v) {
     current = v === current ? null : v;

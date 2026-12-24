@@ -5,24 +5,54 @@
 <html lang="en">
 <head>
 {% include version-post-head.html post=post %}
+<link rel="stylesheet" href="/v/haiku-neutral/post.css">
 </head>
-<body>
-<p><a href="{{ home }}">Mark Janzer</a></p>
-<main>
-  <article>
-    <h1>{{ post.title | smartify }}</h1>
-    <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-    {{ post.content }}
+<body class="post-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="{{ home }}">Mark Janzer</a>
+    <a class="back" href="{{ home }}">Back to home</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="post">
+    <header class="post-head">
+      <p class="eyebrow"><time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+      <h1>{{ post.title | smartify }}</h1>
+    </header>
+    <div class="post-body">
+      {{ post.content }}
+    </div>
   </article>
-  <h2>More writing</h2>
-  <ul>
-  {%- for other in site.posts -%}
-    {%- unless other.url == post.url %}
-    <li><a href="{{ home }}{{ other.url | remove_first: "/" }}">{{ other.title | smartify }}</a></li>
-    {%- endunless -%}
-  {%- endfor %}
-  </ul>
+
+  <nav class="more" aria-labelledby="more-title">
+    <h2 id="more-title">More writing</h2>
+    <ul>
+    {%- for other in site.posts -%}
+      {%- unless other.url == post.url %}
+      <li>
+        <a href="{{ home }}{{ other.url | remove_first: "/" }}">{{ other.title | smartify }}</a>
+        <span class="more-date">{{ other.date | date: "%B %-d, %Y" }}</span>
+      </li>
+      {%- endunless -%}
+    {%- endfor %}
+    </ul>
+    <p class="more-home"><a href="{{ home }}">Back to home</a></p>
+  </nav>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="{{ home }}">Mark Janzer</a>
+    <a href="https://github.com/markjanzer">GitHub</a>
+    <a href="mailto:hello@markjanzer.com">Email</a>
+    <a href="/feed.xml">RSS</a>
+  </div>
+</footer>
+
 <script src="/assets/versions.js"></script>
 </body>
 </html>

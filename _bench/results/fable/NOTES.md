@@ -2,7 +2,7 @@
 
 The homepage is a flashcard deck. Every piece of content is an index card (`<article class="card" data-card>`), and `deck.js` turns each card into a review question in the hero's reviewer and gives it a "Date due" slip. Review state lives in the visitor's `localStorage` (`mj-deck-v1`), keyed by the card's `id`.
 
-Files: `site/index.html` (all content), `site/style.css`, `site/deck.js` (no content in it; you should not need to edit it), `site/chess-ascent.jpg`.
+Files, all in `v/fable/`: `index.html` (all homepage content), `style.css`, `deck.js` (no content in it; you should not need to edit it), `chess-ascent.jpg`, and for post pages `post.css` and `post.js` with the layout `_layouts/v-fable.html`.
 
 ## Every card needs
 
@@ -16,11 +16,17 @@ The slip, the counts in the top bar and the review queue all update on their own
 
 ## Add a post
 
-Copy an `<article class="card card--post">` in `#writing .grid--posts` and put the new one **first** (newest first). Change `id` (`post-…`), the `<time datetime>` and its text, the title link (root-relative URL like `/2026/05/06/slug.html`), a one- or two-sentence blurb, and `data-q` / `data-a`. Pick a question whose answer is the post's main point.
+Copy an `<article class="card card--post">` in `#writing .grid--posts` and put the new one **first** (newest first). Change `id` (`post-…`), the `<time datetime>` and its text, the title link (this version's copy of the post, like `/v/fable/2026/05/06/slug.html`), a one- or two-sentence blurb, and `data-q` / `data-a`. Pick a question whose answer is the post's main point.
+
+Then run `_scripts/version-posts` so the post gets its page at `/v/fable/YYYY/MM/DD/slug.html`. Nothing else is needed for the post page: `_layouts/v-fable.html` lays out every post as one long card and lists the other posts from `site.posts`.
+
+The post page finds its homepage card by that title link: `post.js` reads `/v/fable/`, looks for the card whose `<h3>` link points at the current page, and uses its `id`, `data-q` and `data-a` for the "Date due" slip and the one-question review under the essay. So the `<h3>` link must match the post's URL exactly. A post with no homepage card still reads fine; it just has no slip or question. Post numbers (POST 01 is the newest) come from the order of `site.posts`, which matches the homepage as long as its post cards stay newest first.
+
+If you change the scheduler in `deck.js`, make the same change in `post.js`: they share review state.
 
 ## Add a project
 
-- Featured: copy an `<article class="card card--feature">` into `#projects .grid--feature`. Two short paragraphs, a `<p class="tech">` line joined with ` · `, and a `<p class="card__links">` if there is a public URL (also link the `<h3>`). Optional status pill: `<span class="tag">Launched</span>` inside `card__top`. An image goes in a `<figure>` with real `width`/`height` and alt text; add `card--photo` so the card spans two rows on desktop. Copy the image into `site/`.
+- Featured: copy an `<article class="card card--feature">` into `#projects .grid--feature`. Two short paragraphs, a `<p class="tech">` line joined with ` · `, and a `<p class="card__links">` if there is a public URL (also link the `<h3>`). Optional status pill: `<span class="tag">Launched</span>` inside `card__top`. An image goes in a `<figure>` with real `width`/`height` and alt text; add `card--photo` so the card spans two rows on desktop. Copy the image into `v/fable/`.
 - Smaller: copy a plain `<article class="card">` into `.grid--minor`. One paragraph.
 
 Grids wrap by themselves (2 columns featured, 3 for minor projects and posts on desktop, 1 on phones), so there is no limit to plan around.

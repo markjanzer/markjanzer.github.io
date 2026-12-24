@@ -1,0 +1,74 @@
+/* A post page. Loaded after style.css, which it shares with the homepage. */
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+
+.reading .bar:not(.set){display:none}   /* no script: the plain title is enough */
+.reading .s[data-v]{cursor:inherit}
+
+/* ---------- sixteen steps of progress ---------- */
+.progress{position:sticky;top:3.5rem;z-index:9;display:grid;grid-template-columns:repeat(16,1fr);gap:2px;height:7px;background:var(--ink);padding-top:2px}
+.progress i{background:#4a4459}
+.progress i.on{background:var(--ay)}
+
+/* ---------- title ---------- */
+.reading .name{padding-block:clamp(2rem,4vw,4rem) 1.1rem}
+.reading .post .name{padding-block:.5rem .6rem}
+h1{font:850 clamp(1.7rem,3.2vw,3.4rem)/1.12 Anybody,sans-serif;text-wrap:balance;overflow-wrap:break-word}
+
+/* ---------- the essay ---------- */
+.prose{--gap:1.25em;max-width:37rem;box-sizing:content-box;padding:clamp(2rem,4.5vw,4.5rem) var(--pad) 0;font-size:1.1875rem;line-height:1.65;overflow-wrap:break-word}
+.prose>*+*{margin-top:var(--gap)}
+.prose>p:first-child{font-size:1.45rem;line-height:1.45;font-weight:500}
+.prose :is(h1,h2,h3,h4,h5,h6){font-family:Anybody,sans-serif;font-weight:850;line-height:1.2;text-wrap:balance;scroll-margin-top:5.5rem}
+.prose :is(h1,h2){font-size:1.55rem;margin-top:2.6em}
+.prose h3{font-size:1.25rem;margin-top:2em}
+.prose :is(h4,h5,h6){font-size:1.05rem;margin-top:2em}
+.prose :is(h1,h2,h3,h4,h5,h6)+*{margin-top:.7em}
+.prose strong{font-weight:750}
+.prose :is(ul,ol){padding-left:1.4em}
+.prose li+li,.prose li>:is(ul,ol),.prose li>p+p{margin-top:.5em}
+.prose ul>li{list-style:square}
+.prose li::marker{font-weight:750}
+
+/* a rule is a bar of rest: four beats, nothing on them */
+.prose hr{border:0;height:1.6rem;margin-block:3rem;background:linear-gradient(90deg,var(--ink) 2px,transparent 2px) 0 0/25% 100%}
+
+.prose blockquote{background:#fff;padding:1.2em 1.4em}
+.prose blockquote>*+*{margin-top:.8em}
+.prose :is(code,kbd,samp){font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fff;padding:.12em .3em}
+.prose pre{background:var(--ink);color:var(--paper);padding:1.1rem 1.3rem;overflow-x:auto;overflow-wrap:normal}
+.prose pre code{background:none;padding:0;font-size:.95rem}
+.prose table{display:block;overflow-x:auto;border-collapse:collapse;font-size:1.05rem;line-height:1.45}
+.prose :is(th,td){text-align:left;vertical-align:top;padding:.55em 1.2em .55em 0;border-bottom:1px solid var(--rule)}
+.prose th{font-weight:750;border-bottom:2px solid var(--ink)}
+.prose img{width:auto;max-width:100%}
+.prose a:has(img):hover{background:none}
+.prose :is(figure,video,iframe){max-width:100%}
+
+/* on wide screens the text starts on beat two, and headings hang on beat one */
+@media (min-width:1100px){
+  .prose{display:grid;grid-template-columns:25vw minmax(0,37rem);max-width:none;padding-inline:0}
+  .prose>*{grid-column:2;margin-inline:var(--pad) 0}
+  .prose>:is(ul,ol){margin-left:var(--pad)}
+  .prose>:is(h1,h2){grid-column:1;grid-row-end:span 2;margin:calc(3.4rem + .1em) var(--pad) 0;font-size:clamp(1.3rem,1.55vw,1.9rem)}
+  .prose>:is(h1,h2)+*{margin-top:3.4rem}
+  .prose>:is(h1,h2):first-child,.prose>:is(h1,h2):first-child+*{margin-top:0}
+}
+
+/* ---------- after the essay ---------- */
+.notes{margin-top:clamp(4.5rem,8vw,8rem)}
+.notes .next{padding-top:1.4rem}
+.notes .mail{font-size:clamp(1.45rem,3.2vw,3.2rem)}
+main{padding-bottom:7rem}
+
+@media (max-width:760px){
+  /* give the screen to the text: only the progress strip stays */
+  .reading .top{position:static}
+  .progress{top:0}
+  .reading .name{gap:.5rem;padding-right:var(--pad)}
+  .prose{font-size:1.125rem;max-width:none;box-sizing:border-box}
+  .prose>p:first-child{font-size:1.3rem}
+  .prose :is(h1,h2){font-size:1.4rem}
+  .prose :is(h1,h2,h3,h4,h5,h6){scroll-margin-top:1.5rem}
+}
+@media (max-height:500px){.reading .top{position:static}.progress{top:0}}
+@media print{.top,.progress,.notes,.notes~section{display:none}}

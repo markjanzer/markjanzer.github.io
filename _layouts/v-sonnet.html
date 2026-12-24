@@ -1,28 +1,76 @@
 {%- assign home = "/v/sonnet/" -%}
 {%- assign post_url = page.url | replace_first: home, "/" -%}
 {%- assign post = site.posts | where: "url", post_url | first -%}
+{%- assign title = post.title | smartify -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 {% include version-post-head.html post=post %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v/sonnet/post.css">
 </head>
 <body>
-<p><a href="{{ home }}">Mark Janzer</a></p>
-<main>
-  <article>
-    <h1>{{ post.title | smartify }}</h1>
-    <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-    {{ post.content }}
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="{{ home }}">Mark Janzer</a>
+  <nav aria-label="Main">
+    <a href="{{ home }}#projects">Projects</a>
+    <a href="{{ home }}#writing">Writing</a>
+    <a href="mailto:{{ site.email }}">Email</a>
+  </nav>
+</header>
+<main id="main">
+  <article data-title="{{ title | escape_once }}">
+    <header class="cell title">
+      <div class="col">
+        <h1>{{ title }}</h1>
+        <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      </div>
+    </header>
+    <div class="cell">
+      <div class="col prose">
+        {{ post.content }}
+      </div>
+    </div>
   </article>
-  <h2>More writing</h2>
-  <ul>
-  {%- for other in site.posts -%}
-    {%- unless other.url == post.url %}
-    <li><a href="{{ home }}{{ other.url | remove_first: "/" }}">{{ other.title | smartify }}</a></li>
-    {%- endunless -%}
-  {%- endfor %}
-  </ul>
+
+  <aside class="cell devil" id="object" aria-labelledby="object-h">
+    <div class="col">
+      <h2 id="object-h">Objection?</h2>
+      <p>Play devil’s advocate. If you think this post has something wrong, or you just see it differently, say so.</p>
+      <p class="how" hidden>You can also select any line above to object to that line in particular.</p>
+      <p><a class="pill" id="tell" href="mailto:{{ site.email }}?subject={{ 'Objection: ' | append: title | url_encode | replace: '+', '%20' }}">Tell him why</a></p>
+    </div>
+  </aside>
+
+  {%- if site.posts.size > 1 %}
+  <nav class="more" aria-labelledby="more-h">
+    <div class="cell"><div class="col"><h2 id="more-h">More writing</h2></div></div>
+    <ul>
+    {%- for other in site.posts -%}
+      {%- unless other.url == post.url %}
+      <li class="cell">
+        <a class="col" href="{{ home }}{{ other.url | remove_first: "/" }}">
+          <span class="t">{{ other.title | smartify }}</span>
+          <time datetime="{{ other.date | date: "%Y-%m-%d" }}">{{ other.date | date: "%B %-d, %Y" }}</time>
+        </a>
+      </li>
+      {%- endunless -%}
+    {%- endfor %}
+    </ul>
+  </nav>
+  {%- endif %}
 </main>
+<footer class="end">
+  <div class="col">
+    <a href="{{ home }}">Back to the front page</a>
+    <a href="/feed.xml">RSS</a>
+  </div>
+</footer>
+<a class="pill quote" id="quote" href="mailto:{{ site.email }}" hidden>Object to this!</a>
+<script src="/v/sonnet/post.js"></script>
 <script src="/assets/versions.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 Every block on the page is a "case" with two sides: Mark's (`.face.mark`) and the
 devil's advocate's (`.face.devil`). The glass, the "Object!" button and the
 "Devil's side" switch all work on any `.case` automatically. No JS or CSS edits
-are needed. Edit `site/index.html`; there is no build step.
+are needed. Edit `v/sonnet/index.html`; there is no build step.
 
 ## A project
 
@@ -21,7 +21,13 @@ button's `data-about` (the project name).
 ## A post
 
 Copy a `<article class="case post">` and put it first (newest on top). Change both
-sides: the date (`datetime` and text), URL (root-relative), title, blurb and `data-about`.
+sides: the date (`datetime` and text), URL (root-relative, starting `/v/sonnet/`),
+title, blurb and `data-about`.
+
+Then run `_scripts/version-posts` so the post gets its own page. That page needs no
+writing: `_layouts/v-sonnet.html` (with `v/sonnet/post.css` and `post.js`) takes the
+title, date and text from the post. Don't add post-specific copy to it. Its red
+block and "select a line to object" button are the post page's devil side.
 
 ## Writing the devil's side
 
