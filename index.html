@@ -1,9 +1,10 @@
 ---
 # The homepage is the default version, served from its own folder in v/.
-# To change the default, change the folder here and the urls in assets/versions.js.
+# To change the default, change the folder here and the urls in assets/versions.js,
+# and move the canonical link to the new default's page.
 ---
-{%- capture page_html -%}{% include_relative v/fable/index.html %}{%- endcapture -%}
+{%- capture page_html -%}{% include_relative v/opus-neutral/index.html %}{%- endcapture -%}
 {{- page_html
-  | replace: 'href="style.css"', 'href="/v/fable/style.css"'
-  | replace: 'src="deck.js"', 'src="/v/fable/deck.js"'
-  | replace: 'src="chess-ascent.jpg"', 'src="/v/fable/chess-ascent.jpg"' -}}
+  | replace: 'href="style.css"', 'href="/v/opus-neutral/style.css"'
+  | replace: 'src="toys.js"', 'src="/v/opus-neutral/toys.js"'
+  | replace: '="images/', '="/v/opus-neutral/images/' -}}
