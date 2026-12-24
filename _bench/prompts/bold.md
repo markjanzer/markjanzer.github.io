@@ -2,7 +2,7 @@
 
 Design and build the homepage for Mark Janzer's personal site. It will be published at markjanzer.com.
 
-Two kinds of people visit: those deciding whether to work with Mark, and those who followed a link to something Mark wrote or made. Both should come away knowing who Mark is, what Mark has built and how to get in touch.
+Most visitors followed a link to something Mark wrote or made, or share one of Mark's interests. They should come away knowing who Mark is and what Mark has built, and wanting to try something, read something or write to Mark.
 
 ## The design
 
@@ -19,7 +19,7 @@ Your working directory has a `content/` folder:
 - `content.md`: bio, experience, projects, links and the list of posts
 - `posts/`: the full text of each post, so you can get to know how Mark thinks and writes
 - `images/`: the one image available
-- `about-mark.md`: extra background from Mark, including the work Mark is looking for. Any files Mark sent are in `from-mark/`.
+- `about-mark.md`: extra background from Mark, in Mark's words
 
 The page needs to include the bio, both jobs, all seven projects, all three posts and the email and GitHub links. More posts and projects will be added over time, so the design should still work with twice as many of each. How you arrange them, and how much of each project description you show, is up to you. You can shorten or rewrite the text, and write new headings and small bits of copy.
 

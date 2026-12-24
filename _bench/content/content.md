@@ -15,7 +15,7 @@ Everything here is true and approved for the site. Anything not here is unknown.
 
 I’m a full-stack software engineer with a strong product sense and a bias toward action. I’ve worked as a founding engineer and helped grow early-stage startups, building scalable, user-focused systems from the ground up.
 
-I’m based in San Francisco and currently working on a few independent projects. I’m open to working with teams looking to level up their development practices—or with anyone who wants to bring an idea to life from scratch.
+I’m based in San Francisco and focused on building my own products. I’d love to hear from you if you want to use one, share an interest, or have thoughts on something I’ve written.
 
 ## Experience
 
@@ -33,8 +33,11 @@ Built custom CMS tools for clients like MIT Media Lab and Zahner (Rails, React).
 
 ## Projects
 
+Five projects are marked as featured. Give those the most room, and keep the others smaller.
+
 ### Chess Ascent
 
+- Featured
 - Technologies: Vue 3, TypeScript, Fastify, tRPC, PostgreSQL, Prisma, better-auth, FSRS, Glicko-2, Tailwind CSS
 - Website: https://chessascent.com
 - Image: `images/chess-ascent.jpg` (2260×1702 screenshot of the dashboard)
@@ -45,6 +48,7 @@ This project combines many of my interests, chess, ranking, and spaced repetitio
 
 ### ChessTape
 
+- Featured
 - Technologies: Python, OpenCV, computer vision
 - Website: https://chesstape.com
 - Status: in progress, with a waitlist open at chesstape.com. It is a separate product from Chess Ascent.
@@ -53,8 +57,10 @@ ChessTape turns a video of an over-the-board chess game into the game's moves. Y
 
 ### LoL Pro Elo
 
+- Featured
 - Technologies: Rails, React, PostgreSQL, Chart.js, Sidekiq, TailwindCSS
 - Website: https://www.lolproelo.com/
+- Status: launched and working
 
 LoLProElo is a web application that visualizes the evolving strength of professional League of Legends teams across major regions. Inspired by FiveThirtyEight’s Elo-based sports rankings, the site pulls match data from public APIs and applies a Elo algorithm to track team performance over time. Users can explore historical Elo trends, compare teams across seasons, and see insights for specific seasons.
 
@@ -62,6 +68,7 @@ The project’s biggest challenges lay in data engineering: sourcing reliable ma
 
 ### LoL Champ Recommender
 
+- Featured
 - Technologies: Go, Wails, PostgreSQL, Python, OpenAI API, Riot Games API
 - Status: in active development. I use it myself; there's no public release, and the code is private.
 
@@ -71,6 +78,7 @@ The app is written in Go with Wails, which is like a Go version of Electron. The
 
 ### The Linear Isomorphic Keyboard
 
+- Featured
 - Technologies: Rails, Turbo, Stimulus, PostgreSQL, TailwindCSS
 - Website: https://www.likybd.com/
 
