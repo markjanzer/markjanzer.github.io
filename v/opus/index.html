@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Janzer: software, chess, keyboards and one rap notation</title>
+<meta name="description" content="Mark Janzer is a software engineer in San Francisco building his own products: chess tools, League of Legends apps and a simplified piano keyboard. This page is written in the rap notation he made in college, and you can play it.">
+<link rel="alternate" type="application/rss+xml" title="Mark Janzer" href="/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffc21a' d='M0 0h10v7H0z'/%3E%3Cpath fill='%23191423' d='M11 0h5v7h-5z'/%3E%3Cpath fill='%23ff7048' d='M0 8h4v8H0z'/%3E%3Cpath fill='%234cc3ff' d='M5 8h11v8H5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="me" href="#main">Mark Janzer</a>
+  <nav aria-label="Page">
+    <a href="#projects">Projects</a>
+    <a href="#writing">Writing</a>
+    <a href="#work">Work</a>
+    <a href="#email">Email</a>
+  </nav>
+  <button class="only" id="only" type="button" hidden></button>
+  <button class="play" id="play" type="button" hidden><span class="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="play-label">Play the page</span></button>
+</header>
+
+<main id="main">
+
+<h1 class="sr">Mark Janzer</h1>
+
+<!--
+  Each .bar is one bar of rap: 16 steps, 4 beats, split by "|".
+  The notation is explained in NOTES.md. The text inside the tag is what
+  screen readers get, and what shows if the script doesn't run.
+-->
+<section class="verse hook" aria-label="Introduction">
+  <p class="bar" data-bar="^Mark . ^Jan- zer | ^builds . his own:o | ^things . by:i the | ^Bay:ay - . (who_asked?)">Mark Janzer builds his own things by the Bay:</p>
+  <p class="bar" data-bar="^chess ^apps:a . a | pi- ^an:a- o with | the ^hard ^parts . | ^tak:ay- en a- ^way:ay">chess apps, a piano with the hard parts taken away,</p>
+  <p class="bar" data-bar="a ^mu- sic de- | ^gree:ee . and a | ^pan:a- da song he'd:ee | ^love to ^play:ay -">a music degree, and a panda song he'd love to play,</p>
+  <p class="bar" data-bar="and ^one . ^rap:a | no- ^ta:ay- tion which | is ^why:i you're ^read:ee- | ing it this ^way:ay">and one rap notation which is why you're reading it this way.</p>
+</section>
+
+<section class="intro">
+  <div class="bio">
+    <p class="lead">I’m a full-stack software engineer with a strong product sense and a bias toward action, based in San Francisco and focused on building my own products.</p>
+    <p>I’ve worked as a founding engineer and helped grow early-stage startups, building scalable, user-focused systems from the ground up. I’d love to hear from you if you want to use something I’ve made, share an interest, or have thoughts on something I’ve written.</p>
+  </div>
+  <div class="how">
+    <h2>How to read this</h2>
+    <p>In college I built a notation for rap: spacing shows timing, bold shows emphasis and color shows rhyme. This page is set in a version of it. Each line is one bar, four beats long. Wider words are held longer. The devil’s advocate gets the brackets.</p>
+    <div id="key" hidden>
+      <p class="keylabel" id="keylabel">Pick a vowel to hear it and see only its rhymes</p>
+      <div class="key" role="group" aria-labelledby="keylabel"></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" aria-labelledby="h-projects">
+  <h2 class="head" id="h-projects">Projects</h2>
+
+  <article class="verse">
+    <div class="name"><h3>Chess Ascent</h3><a href="https://chessascent.com">chessascent.com</a></div>
+    <p class="bar" data-bar="^blow a ^puz:uh- zle | and it ^waits:ay . | ^then it's ^back when | it's ^due:oo - (oh_no)">Blow a puzzle and it waits, then it’s back when it’s due.</p>
+    <p class="bar" data-bar="^one:uh point ^eight:ay mil- | lion ^puz:uh- zles and | it ^picks ^ones:uh to | ^suit:oo ^you:oo - (ouch)">1.8 million puzzles, and it picks ones to suit you.</p>
+    <div class="about">
+      <p>Chess training that learns from your mistakes. You solve puzzles at your level, and the positions you fail come back at spaced intervals until they stick. It rates you with Glicko-2, the same system Lichess uses, and draws on 1.8 million puzzles picked from the Lichess database.</p>
+      <p class="tech">Vue 3, TypeScript, Fastify, tRPC, PostgreSQL, Prisma, better-auth, FSRS, Glicko-2, Tailwind CSS</p>
+    </div>
+    <figure>
+      <a href="https://chessascent.com"><img src="chess-ascent.jpg" width="1400" height="1054" loading="lazy" alt="The Chess Ascent dashboard: a puzzle rating of 1933, one position due for review, mastery progress across 169 puzzles and a rating chart that peaks at 1959."></a>
+      <figcaption>My own dashboard. It goes down, too.</figcaption>
+    </figure>
+  </article>
+
+  <article class="verse">
+    <div class="name"><h3>ChessTape</h3><a href="https://chesstape.com">chesstape.com</a></div>
+    <p class="bar" data-bar="^film your ^game:ay on | your ^phone:o . it | ^watch- es ^o:o- ver | the ^board:aw - (hi_mom)">Film your game on your phone. It watches over the board</p>
+    <p class="bar" data-bar="and ^writes down ^all:aw | the ^moves you ^made:ay | the ^good ones . | and the ^flawed:aw -">and writes down all the moves you made, the good ones and the flawed.</p>
+    <div class="about">
+      <p>ChessTape turns a video of an over-the-board chess game into its moves. A computer vision model reads the board and gives you the PGN, so you can replay, share and analyze the game afterwards.</p>
+      <p><b>In progress.</b> The waitlist is open at <a href="https://chesstape.com">chesstape.com</a>.</p>
+      <p class="tech">Python, OpenCV, computer vision</p>
+    </div>
+  </article>
+
+  <article class="verse">
+    <div class="name"><h3>LoL Pro Elo</h3><a href="https://www.lolproelo.com/">lolproelo.com</a></div>
+    <p class="bar" data-bar="^take a ^pro League | ^team . it ^gets | ^one:uh . ^run:uh- ning | ^num:uh- ber - .">Take a pro League team. It gets one running number.</p>
+    <p class="bar" data-bar="^watch it ^climb all | ^spring and ^then it | comes:uh . ^un:uh- done:uh | by ^sum:uh- mer (gg)">Watch it climb all spring, and then it comes undone by summer.</p>
+    <div class="about">
+      <p>Elo ratings for professional League of Legends teams across the major regions, inspired by FiveThirtyEight’s sports rankings. Follow a team’s strength over time, or compare teams across seasons. The Elo part was fairly easy. Getting reliable match data to update itself was the hard part.</p>
+      <p><b>Launched and working.</b></p>
+      <p class="tech">Rails, React, PostgreSQL, Chart.js, Sidekiq, TailwindCSS</p>
+    </div>
+  </article>
+
+  <article class="verse">
+    <div class="name"><h3>LoL Champ Recommender</h3><span>Private</span></div>
+    <p class="bar" data-bar="it ^reads the ^draft | ^both sides ^of it | and ^tells him ^who:oo | to ^choose:oo - .">It reads the draft, both sides of it, and tells him who to choose.</p>
+    <p class="bar" data-bar="then it ^coach- es | ^how to ^play it | ^guess who's:oo ^blamed if | he should ^lose:oo (the_app)">Then it coaches how to play it. Guess who’s blamed if he should lose?</p>
+    <div class="about">
+      <p>A Windows app that follows the draft in a League of Legends game and recommends the best champion to pick, given the allies and enemies chosen so far. It weighs item win rates and team composition, then an AI coach suggests how to build and play the game out. The data comes from a crawler I wrote for the Riot API.</p>
+      <p><b>In active development.</b> I use it myself. There’s no public release.</p>
+      <p class="tech">Go, Wails, PostgreSQL, Python, OpenAI API, Riot Games API</p>
+    </div>
+  </article>
+
+  <article class="verse">
+    <div class="name"><h3>The Linear Isomorphic Keyboard</h3><a href="https://www.likybd.com/">likybd.com</a></div>
+    <p class="bar" data-bar="^learn a ^chord once | ^slide it ^up . | the ^shape:ay will ^stay:ay | the ^same:ay - .">Learn a chord once, slide it up. The shape will stay the same.</p>
+    <p class="bar" data-bar="an- ^oth- er ^key- | board ^gave:ay its ^parts | it ^did not ^die | in ^vain:ay - (rip)">Another keyboard gave its parts. It did not die in vain.</p>
+    <div class="about">
+      <p>A simpler take on the piano keyboard, laid out to make learning and playing more intuitive. I built a physical prototype from 3D-printed components and parts of another keyboard, and I’ve been practicing on both layouts to see how they compare. The site logs the practice sessions.</p>
+      <p class="tech">Rails, Turbo, Stimulus, PostgreSQL, TailwindCSS</p>
+    </div>
+  </article>
+
+  <div class="b-sides">
+  <article class="verse small">
+    <div class="name"><h3>Tidebook</h3><span>Runs locally</span></div>
+    <p class="bar" data-bar="^flash- cards ^built in | ^Go:o so ^what he | ^learns from ^bots will | not just ^go:o .">Flashcards built in Go, so what he learns from bots will not just go.</p>
+    <div class="about">
+      <p>A lightweight spaced repetition app, made because I wanted to retain what LLMs were teaching me. I wrote its scheduler, a Go version of <a href="https://github.com/open-spaced-repetition/fsrs4anki">FSRS</a>, from scratch.</p>
+      <p class="tech">Golang, HTMX, PostgreSQL, TailwindCSS</p>
+    </div>
+  </article>
+
+  <article class="verse small">
+    <div class="name"><h3>Rap Analysis</h3><a href="https://github.com/markjanzer/rap-analysis">Code on GitHub</a></div>
+    <p class="bar" data-bar="^ev- 'ry ^stress and | ^ev- 'ry ^rhyme:i . | ^spaced in ^time:i the | ^code's a ^crime:i (yep)">Every stress and every rhyme, spaced in time. The code’s a crime.</p>
+    <div class="about">
+      <p>Where this page’s notation comes from. I built it in college on a research grant, to transcribe verses and study how rap has evolved, and presented it at a musicology conference in Oregon. The code isn’t great, to say the least. I’m still proud of it. Archived.</p>
+      <p class="tech">Rails, JQuery</p>
+    </div>
+  </article>
+  </div>
+
+  <p class="next"><b>Coming soon: hone.</b> A learning app where you bring your own model, and it builds a curriculum, tutors you through it and tests your understanding. It will be at hone.study.</p>
+</section>
+
+<section id="writing" aria-labelledby="h-writing">
+  <h2 class="head" id="h-writing">Writing</h2>
+
+  <article class="verse post">
+    <div class="name"><h3><a href="/2026/05/06/scaling-the-model-isnt-enough.html">Scaling the model isn’t enough: A lesson from chess engines</a></h3><time datetime="2026-05-06">May 6, 2026</time></div>
+    <a class="title" href="/2026/05/06/scaling-the-model-isnt-enough.html" tabindex="-1" aria-hidden="true">
+      <span class="bar" data-bar="^scal:ay- ing the ^mod- | el . ^is- n't | e- ^nough:uh - . | . . . a">Scaling the model isn’t enough: a</span>
+      <span class="bar" data-bar="^les:eh- - son from | ^chess:eh - . . | ^en:eh- - gines - | . . . .">lesson from chess engines</span>
+    </a>
+    <div class="about"><p>The network inside the best chess engine in the world is wide and shallow, and I can beat it. What that says about LLMs.</p></div>
+  </article>
+
+  <article class="verse post">
+    <div class="name"><h3><a href="/2026/03/06/youre-a-terrible-game-designer.html">You’re A Terrible Game Designer</a></h3><time datetime="2026-03-06">March 6, 2026</time></div>
+    <a class="title" href="/2026/03/06/youre-a-terrible-game-designer.html" tabindex="-1" aria-hidden="true">
+      <span class="bar" data-bar="^you're a ^ter- ri- | ble . ^game:ay . | de- ^sign:i - er | . . . (rude)">You’re a terrible game designer</span>
+    </a>
+    <div class="about"><p>I have a degree in music education and I’ve been struggling to practice the piano. I blame the reward loops, and I designed them.</p></div>
+  </article>
+
+  <article class="verse post">
+    <div class="name"><h3><a href="/2026/02/19/dont-change-your-life-over-a-burrito.html">Don’t change your life over a burrito</a></h3><time datetime="2026-02-19">February 19, 2026</time></div>
+    <a class="title" href="/2026/02/19/dont-change-your-life-over-a-burrito.html" tabindex="-1" aria-hidden="true">
+      <span class="bar" data-bar="^don't:o . ^change:ay your | ^life:i . ^o:o- ver | a bur- ^ri:ee- to:o | - . . .">Don’t change your life over a burrito</span>
+    </a>
+    <div class="about"><p>Do thoughts cause feelings, or do feelings cause thoughts? A small experiment to run before you make any big decisions.</p></div>
+  </article>
+
+  <p class="next"><a href="/feed.xml">Subscribe by RSS</a></p>
+</section>
+
+<section id="work" aria-labelledby="h-work">
+  <h2 class="head" id="h-work">Work</h2>
+
+  <article class="verse">
+    <div class="name"><h3>Monograph</h3><span>Founding/Staff Engineer</span></div>
+    <p class="bar" data-bar="^first one ^through the | ^door to ^code . | then ^twen:eh- ty- ^five | by the ^end:eh -">First one through the door to code, then twenty-five by the end.</p>
+    <p class="bar" data-bar="^ze- ro ^up to | ^five ^mil- lion and | a ^Se- ries ^B | to ^spend:eh - (whoa)">Zero up to five million, and a Series B to spend.</p>
+    <div class="about">
+      <p>First engineer, helping grow the company from zero to $5M ARR and a Series B. I wrote most of the early code (Rails, React, Next.js, Postgres), scaled the engineering team from 1 to 25, and worked closely with leadership on architecture, hiring and high-stakes technical decisions.</p>
+      <p>Nov 2019 – Oct 2023, San Francisco and remote</p>
+    </div>
+  </article>
+
+  <article class="verse">
+    <div class="name"><h3>Dixon &amp; Moe</h3><span>Software Engineer</span></div>
+    <p class="bar" data-bar="^made a ^C:ee M | ^S for ^Zahn- er | and for ^M I | ^T:ee - - .">Made a CMS for Zahner and for MIT,</p>
+    <p class="bar" data-bar="^then a ^piece:ee of | ^Mon- o- ^graph . | that's ^where he ^found | the ^key:ee - (aha)">then a piece of Monograph. That’s where he found the key.</p>
+    <div class="about">
+      <p>Built custom CMS tools for clients like MIT Media Lab and Zahner (Rails, React). Also contributed to the first version of Monograph’s website builder for architecture firms.</p>
+      <p>Jun 2016 – Nov 2019, San Francisco</p>
+    </div>
+  </article>
+</section>
+
+<section id="email" class="verse hook outro" aria-labelledby="h-email">
+  <h2 class="head" id="h-email">Email</h2>
+  <p class="bar" data-bar="^want in on a | ^thing he ^built . | it ^won't:o take you | ^long:aw - . .">Want in on a thing he built? It won’t take you long.</p>
+  <p class="bar" data-bar="got ^notes:o on a | ^post:o he ^wrote:o . | say ^where it went | ^wrong:aw - . .">Got notes on a post he wrote? Say where it went wrong.</p>
+  <p class="bar" data-bar="he'll ^play:ay ^dev- il's | ^ad- vo- cate the | ^whole:o ^way:ay . a- | ^long:aw - (will_he?) .">He’ll play devil’s advocate the whole way along.</p>
+  <p class="bar" data-bar="and ^choose your ^words | with ^care . if | it's a ^Christ- mas | ^song:aw - (ho) (ho)">And choose your words with care if it’s a Christmas song.</p>
+  <div class="contact">
+    <p><a class="mail" href="mailto:hello@markjanzer.com">hello@markjanzer.com</a></p>
+    <p>Code: <a href="https://github.com/markjanzer">github.com/markjanzer</a></p>
+    <p>Chess: I’m <a href="https://lichess.org/@/pandabamboo">pandabamboo</a> on Lichess, and anyone is welcome to challenge me. Blitz 1805, bullet 1563, as of December 2026.</p>
+  </div>
+</section>
+
+</main>
+<script src="bars.js"></script>
+</body>
+</html>
