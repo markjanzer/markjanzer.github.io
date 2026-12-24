@@ -1,17 +1,22 @@
-<footer class="site-footer h-card">
-  <data class="u-url" href="{{ "/" | relative_url }}"></data>
-
-  <div class="wrapper">
-    <p>{{- site.description | escape -}}</p>
-
-    <p>
-      {%- if site.email -%}
-      <a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a>
-      {%- endif -%}
-    </p>
-
-    <p>
-      {%- include social.html -%}
-    </p>
+<footer class="site-footer" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Write to me</h2>
+      <p>Tell me you want to use something I’ve made, that we’re into the same things, or what I got wrong in a post.</p>
+      <p class="email"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="{{ "/" | relative_url }}">Home</a></li>
+        <li><a href="{{ "/projects/" | relative_url }}">Projects</a></li>
+        <li><a href="{{ "/#writing" | relative_url }}">Writing</a></li>
+        <li><a href="{{ "/about.html" | relative_url }}">About</a></li>
+      </ul>
+      <ul>
+        <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
+        <li><a href="https://lichess.org/@/pandabamboo">Lichess</a></li>
+        <li><a href="{{ "/feed.xml" | relative_url }}">RSS feed</a></li>
+      </ul>
+    </nav>
   </div>
 </footer>

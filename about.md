@@ -7,8 +7,7 @@ I’m a full-stack software engineer with a strong product sense and a bias towa
 
 I’m based in San Francisco and focused on building my own products. I’d love to hear from you if you want to use one, share an interest, or have thoughts on something I’ve written.
 
---- 
-<br>
+---
 
 ## Experience
 

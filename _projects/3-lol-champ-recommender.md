@@ -4,6 +4,7 @@ thumbnail: "/assets/images/projects/project1/thumbnail.jpg"
 technologies: ["Go", "Wails", "PostgreSQL", "Python", "OpenAI API", "Riot Games API"]
 github_url: ""
 live_url: ""
+status: "In progress"
 archive: false
 ---
 

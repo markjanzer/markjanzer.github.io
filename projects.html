@@ -3,37 +3,43 @@ layout: default
 title: Projects
 permalink: /projects/
 ---
+{%- comment -%}
+  One entry per file in _projects/, in filename order. Panels take turns with
+  the colours. Optional front matter: color, status, live_label.
+{%- endcomment -%}
+{%- assign colors = "blue,green,yellow,lilac,coral" | split: "," -%}
 
-<h1>Projects</h1>
+<h1 class="page-title">Projects</h1>
 
-<div class="projects-container">
-  {% for project in site.projects %}
-    <div class="project-card">
-      <!-- <div class="project-thumbnail">
-        <img src="{{ project.thumbnail }}" alt="{{ project.title }}">
-      </div> -->
-      <div class="project-content">
-        <div class="project-header">
-          {% if project.archive %}
-            <span class="archive-badge">Archive</span>
-          {% endif %}
-          <h3 class="project-title">{{ project.title }}</h3>
-        </div>
-        <p>{{ project.content }}</p>
-        <div class="project-technologies">
-          {% for tech in project.technologies %}
-            <span class="tech-tag">{{ tech }}</span>
-          {% endfor %}
-        </div>
-        <div class="project-links">
-          {% if project.github_url.size > 0 %}
-            <a href="{{ project.github_url }}">GitHub</a>
-          {% endif %}
-          {% if project.live_url.size > 0 %}
-            <a href="{{ project.live_url }}">Website</a>
-          {% endif %}
-        </div>
-      </div>
+<div class="projects">
+  {%- for project in site.projects %}
+  {%- assign turn = forloop.index0 | modulo: 5 %}
+  <article class="project" id="{{ project.title | slugify }}">
+    <div class="panel {{ project.color | default: colors[turn] }}">
+      <h2>{{ project.title | smartify | escape_once }}</h2>
+      {%- if project.archive %}
+      <p class="status">Archived</p>
+      {%- elsif project.status %}
+      <p class="status">{{ project.status }}</p>
+      {%- endif %}
+      {%- if project.live_url.size > 0 or project.github_url.size > 0 %}
+      <p class="links">
+        {%- if project.live_url.size > 0 %}
+        {%- assign host = project.live_url | remove: "https://" | remove: "http://" | remove: "www." | split: "/" | first %}
+        <a class="button" href="{{ project.live_url }}">{% if project.live_label %}{{ project.live_label }}{% else %}Visit {{ host }}{% endif %}</a>
+        {%- endif %}
+        {%- if project.github_url.size > 0 %}
+        <a class="button" href="{{ project.github_url }}">See the code<span class="vh"> for {{ project.title }}</span></a>
+        {%- endif %}
+      </p>
+      {%- endif %}
     </div>
-  {% endfor %}
+    <div class="prose">
+      {{ project.content }}
+      {%- if project.technologies.size > 0 %}
+      <p class="tech">{{ project.technologies | join: ", " }}</p>
+      {%- endif %}
+    </div>
+  </article>
+  {%- endfor %}
 </div>

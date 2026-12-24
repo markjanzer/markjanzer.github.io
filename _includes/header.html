@@ -1,0 +1,10 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="name" href="{{ "/" | relative_url }}">Mark Janzer</a>
+  <nav aria-label="Main">
+    <a href="{{ "/projects/" | relative_url }}"{% if page.url == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
+    <a href="{{ "/#writing" | relative_url }}">Writing</a>
+    <a href="{{ "/about.html" | relative_url }}"{% if page.url == "/about.html" %} aria-current="page"{% endif %}>About</a>
+  </nav>
+</header>

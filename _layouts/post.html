@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{%- comment -%}
+  Posts take turns with the panel colours, counting from the oldest, so a new
+  post never changes the others. Set `color` in a post's front matter to choose.
+{%- endcomment -%}
+{%- assign colors = "lilac,coral,blue,yellow,green" | split: "," -%}
+{%- for post in site.posts reversed -%}
+  {%- if post.url == page.url -%}
+    {%- assign turn = forloop.index0 | modulo: 5 -%}
+    {%- assign color = colors[turn] -%}
+  {%- endif -%}
+{%- endfor -%}
+<article class="h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  <header class="panel title {{ page.color | default: color }}">
+    <div class="measure">
+      <h1 class="p-name" itemprop="name headline">{{ page.title | smartify | escape_once }}</h1>
+      <p><time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+    </div>
+  </header>
+
+  <div class="measure prose e-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+</article>
+
+{% assign others = site.posts | where_exp: "post", "post.url != page.url" %}
+{%- if others.size > 0 -%}
+<section class="measure others" aria-labelledby="others-h">
+  <div class="section-head">
+    <h2 id="others-h">More writing</h2>
+    <a href="{{ "/#writing" | relative_url }}">All posts</a>
+  </div>
+  <ul class="posts">
+    {%- for post in others limit: 3 %}
+    <li>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title | smartify | escape_once }}</a></h3>
+      <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

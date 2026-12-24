@@ -31,10 +31,6 @@ theme: minima
 plugins:
   - jekyll-feed
 
-header_pages:
-  - projects.html
-  - about.md
-
 collections:
   - projects
 

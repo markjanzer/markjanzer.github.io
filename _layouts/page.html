@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- comment -%} `heading` replaces the title on the page without changing the browser title. {%- endcomment -%}
+<article>
+  <header class="panel title {{ page.color | default: "yellow" }}">
+    <div class="measure">
+      <h1>{{ page.heading | default: page.title | smartify | escape_once }}</h1>
+    </div>
+  </header>
+
+  <div class="measure prose">
+    {{ content }}
+  </div>
+</article>
