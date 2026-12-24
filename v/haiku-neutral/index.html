@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mark Janzer</title>
+  <meta name="description" content="Mark Janzer is a full-stack software engineer in San Francisco building chess, League of Legends, music and learning tools, and writing about how we think and learn.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --paper: #f6f3ec;
+      --card: #fffdf8;
+      --ink: #1f1d1a;
+      --muted: #55504a;
+      --rule: #d9d2c4;
+      --accent: #2c5b4e;
+      --accent-soft: #e3ece8;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --measure: 66ch;
+      --page: 1080px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      /* room for the fixed site-wide control in the bottom-right corner */
+      padding-bottom: 6rem;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.5rem 0.9rem;
+      border-radius: 4px;
+      z-index: 10;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .wrap {
+      max-width: var(--page);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+    }
+    .site-header .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-top: 1.1rem;
+      padding-bottom: 1.1rem;
+    }
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .site-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.1rem;
+    }
+    .site-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.25rem 0;
+    }
+    .site-nav a:hover { color: var(--ink); text-decoration: underline; }
+
+    /* Hero */
+    .hero { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+    .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2.3rem, 7vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin: 0 0 1.25rem;
+    }
+    .lede {
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+      line-height: 1.45;
+      max-width: var(--measure);
+      margin: 0 0 1rem;
+    }
+    .hero p.more { max-width: var(--measure); color: var(--muted); margin: 0 0 1.75rem; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .button {
+      display: inline-block;
+      padding: 0.7rem 1.1rem;
+      border-radius: 4px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      min-height: 44px;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+    }
+    .button.primary { background: var(--accent); color: #fff; }
+    .button.primary:hover { background: #224a3f; }
+    .button.secondary { color: var(--accent); background: transparent; }
+    .button.secondary:hover { background: var(--accent-soft); }
+
+    /* Sections */
+    section { padding: clamp(2.25rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--rule); }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      line-height: 1.15;
+      margin: 0 0 0.5rem;
+    }
+    .section-intro { color: var(--muted); max-width: var(--measure); margin: 0 0 2rem; }
+
+    h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.3rem;
+      line-height: 1.25;
+      margin: 0 0 0.4rem;
+    }
+    h3 a { color: var(--ink); text-decoration: none; }
+    h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+    /* Featured projects */
+    .featured { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .card p { margin: 0 0 0.9rem; }
+    .card .status {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0 0 0.5rem;
+    }
+    .tags {
+      list-style: none;
+      margin: auto 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .tags li {
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 0.1rem 0.6rem;
+    }
+    .card .links { margin: 0 0 0.9rem; font-size: 0.95rem; }
+    .card .links a { margin-right: 1rem; }
+    .card figure { margin: 0 0 1rem; }
+    .card figure img {
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      width: 100%;
+    }
+    .card figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+    .card.wide { }
+
+    /* Other projects */
+    .other-list {
+      list-style: none;
+      margin: 2rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0;
+    }
+    .other-list li {
+      border-top: 1px solid var(--rule);
+      padding: 1rem 0;
+    }
+    .other-list li:last-child { border-bottom: 1px solid var(--rule); }
+    .other-list p { margin: 0 0 0.35rem; color: var(--muted); max-width: var(--measure); }
+    .other-list .meta { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    .soon {
+      margin: 1.75rem 0 0;
+      max-width: var(--measure);
+      color: var(--muted);
+    }
+
+    /* Writing */
+    .posts { list-style: none; margin: 0; padding: 0; }
+    .posts li {
+      border-top: 1px solid var(--rule);
+      padding: 1.1rem 0;
+    }
+    .posts li:last-child { border-bottom: 1px solid var(--rule); }
+    .posts time {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .posts h3 { font-size: 1.2rem; }
+    .posts p { margin: 0; color: var(--muted); max-width: var(--measure); }
+    .feed-link { margin: 1.5rem 0 0; font-size: 0.95rem; }
+
+    /* Experience and chess */
+    .two-col { display: grid; gap: 2rem; }
+    .job { margin: 0 0 1.5rem; }
+    .job h3 { font-size: 1.1rem; }
+    .job .when { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .job p { margin: 0; max-width: var(--measure); }
+
+    /* Contact */
+    .contact-box {
+      background: var(--accent-soft);
+      border-radius: 6px;
+      padding: clamp(1.4rem, 4vw, 2.2rem);
+    }
+    .contact-box p { max-width: var(--measure); margin: 0 0 1.1rem; }
+    .contact-box .email {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--rule);
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    footer.site-footer a { color: var(--muted); }
+
+    /* Wider layouts */
+    @media (min-width: 720px) {
+      .featured { grid-template-columns: 1fr 1fr; }
+      .featured .card.wide { grid-column: 1 / -1; flex-direction: row; gap: 1.75rem; align-items: flex-start; }
+      .featured .card.wide figure { flex: 1 1 55%; margin: 0; }
+      .featured .card.wide .card-body { flex: 1 1 45%; display: flex; flex-direction: column; align-self: stretch; }
+      .two-col { grid-template-columns: 1fr 1fr; }
+      .other-list { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+      .other-list li:last-child { border-bottom: 0; }
+      .other-list li { border-bottom: 1px solid var(--rule); }
+    }
+    @media (min-width: 900px) {
+      .featured .card.wide figure { flex-basis: 58%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="#top">Mark Janzer</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero wrap" id="top">
+      <p class="eyebrow">San Francisco · Software engineer</p>
+      <h1>Mark Janzer</h1>
+      <p class="lede">I build software I want to exist: a chess trainer, a League of Legends draft tool, a simpler piano keyboard, and a few things in between.</p>
+      <p class="more">I'm a full-stack engineer with a strong product sense and a bias toward action. I write about how people think, learn and practice, too. If something here catches your eye, I'd like to hear from you.</p>
+      <div class="actions">
+        <a class="button primary" href="mailto:hello@markjanzer.com">Write to me</a>
+        <a class="button secondary" href="#projects">See what I've built</a>
+      </div>
+    </div>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title">Projects</h2>
+        <p class="section-intro">Things I've built on my own time. Some are live, some are in progress, and one is private because I use it myself.</p>
+
+        <div class="featured">
+          <article class="card wide">
+            <figure>
+              <img src="images/chess-ascent.jpg" width="2260" height="1702" loading="lazy" alt="Screenshot of the Chess Ascent dashboard">
+              <figcaption>The Chess Ascent dashboard.</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3><a href="https://chessascent.com">Chess Ascent</a></h3>
+              <p>A personal chess training app. When you miss a puzzle that's matched to your level, the position is saved and brought back on a spaced-repetition schedule. Your strength is tracked with Glicko-2, the rating system Lichess uses, and puzzles come from Lichess's open database, filtered from 5.6 million positions down to 1.8 million.</p>
+              <p class="links"><a href="https://chessascent.com">chessascent.com</a></p>
+              <ul class="tags" aria-label="Technologies">
+                <li>Vue 3</li><li>TypeScript</li><li>Fastify</li><li>tRPC</li><li>PostgreSQL</li><li>Prisma</li><li>FSRS</li><li>Glicko-2</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3><a href="https://chesstape.com">ChessTape</a></h3>
+            <p class="status">In progress. Waitlist open.</p>
+            <p>Record an over-the-board game on your phone. A computer vision model reads the board and gives you the PGN, so you can replay, share and analyze the game afterwards.</p>
+            <p class="links"><a href="https://chesstape.com">chesstape.com</a></p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Python</li><li>OpenCV</li><li>Computer vision</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3><a href="https://www.lolproelo.com/">LoL Pro Elo</a></h3>
+            <p class="status">Launched and running.</p>
+            <p>Elo ratings for professional League of Legends teams across the major regions, tracked season by season. It pulls match data from public APIs and updates on its own. The hard part was the data: normalizing formats across regions and seasons.</p>
+            <p class="links"><a href="https://www.lolproelo.com/">lolproelo.com</a></p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Rails</li><li>React</li><li>PostgreSQL</li><li>Chart.js</li><li>Sidekiq</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>LoL Champ Recommender</h3>
+            <p class="status">In active development. Private.</p>
+            <p>A Windows app that follows a League draft and recommends the best champion to pick, based on the allies and enemies chosen so far. It weighs item win rates, team composition and how items work together. An AI coach suggests a build and how to play the game out.</p>
+            <p class="links">Built with Go and Wails. The data comes from a Riot API crawler I wrote.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Go</li><li>Wails</li><li>PostgreSQL</li><li>Python</li><li>OpenAI API</li><li>Riot Games API</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3><a href="https://www.likybd.com/">The Linear Isomorphic Keyboard</a></h3>
+            <p class="status">A keyboard layout, with a prototype.</p>
+            <p>A simpler take on the piano keyboard, meant to make it more intuitive to learn and play. I built a physical prototype from 3D-printed parts and repurposed components, and the companion site logs and reviews practice sessions.</p>
+            <p class="links"><a href="https://www.likybd.com/">likybd.com</a></p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Rails</li><li>Turbo</li><li>Stimulus</li><li>PostgreSQL</li><li>Tailwind CSS</li>
+            </ul>
+          </article>
+        </div>
+
+        <ul class="other-list">
+          <li>
+            <h3>Tidebook</h3>
+            <p>A flashcard app inspired by Anki, for remembering what I learn, with a Go implementation of the FSRS scheduling algorithm. It was my first full web app in Go. It runs locally for now.</p>
+            <p class="meta">Go · HTMX · PostgreSQL · Tailwind CSS</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/markjanzer/rap-analysis">Rap Analysis</a></h3>
+            <p>A web tool for transcribing verses into a notation of rhythm, rhyme and accent, built for a college research grant. I presented the work at a musicology conference in Oregon. Archived.</p>
+            <p class="meta">Rails · jQuery</p>
+          </li>
+        </ul>
+
+        <p class="soon">Coming soon: <strong>hone</strong>, a learning app. You bring your own model, and it builds a curriculum, tutors you through it and tests your understanding. Find it at hone.study.</p>
+      </div>
+    </section>
+
+    <section id="writing" aria-labelledby="writing-title">
+      <div class="wrap">
+        <h2 id="writing-title">Writing</h2>
+        <p class="section-intro">Essays on games, chess, thinking and the things that get in the way of practice.</p>
+
+        <ul class="posts">
+          <li>
+            <time datetime="2026-05-06">May 6, 2026</time>
+            <h3><a href="/2026/05/06/scaling-the-model-isnt-enough.html">Scaling the model isn't enough: A lesson from chess engines</a></h3>
+            <p>Why the strongest chess engine runs a small, fast network, and what that says about search and reasoning.</p>
+          </li>
+          <li>
+            <time datetime="2026-03-06">March 6, 2026</time>
+            <h3><a href="/2026/03/06/youre-a-terrible-game-designer.html">You're A Terrible Game Designer</a></h3>
+            <p>Why a hard hobby feels unrewarding, and how to design your practice with smaller reward loops.</p>
+          </li>
+          <li>
+            <time datetime="2026-02-19">February 19, 2026</time>
+            <h3><a href="/2026/02/19/dont-change-your-life-over-a-burrito.html">Don't change your life over a burrito</a></h3>
+            <p>Does a thought cause the feeling, or does the feeling cause the thought? A small experiment and a question to ask first.</p>
+          </li>
+        </ul>
+        <p class="feed-link">Get new posts by <a href="/feed.xml">RSS</a>.</p>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="about-title">About</h2>
+          <p class="section-intro" style="margin-bottom:1.25rem">Based in San Francisco. I'm focused on building my own projects right now.</p>
+          <div class="job">
+            <h3>Monograph</h3>
+            <p class="when">Founding/Staff Engineer · Nov 2019 – Oct 2023 · San Francisco / Remote</p>
+            <p>First engineer. I helped grow the company from zero to $5M ARR and a Series B raise, wrote most of the early code (Rails, React, Next.js, Postgres), and scaled the engineering team from 1 to 25.</p>
+          </div>
+          <div class="job">
+            <h3>Dixon &amp; Moe</h3>
+            <p class="when">Software Engineer · Jun 2016 – Nov 2019 · San Francisco</p>
+            <p>Built custom CMS tools for clients including the MIT Media Lab and Zahner, in Rails and React. I also contributed to the first version of Monograph's website builder for architecture firms.</p>
+          </div>
+        </div>
+        <div>
+          <h2 style="font-size:clamp(1.4rem,3.5vw,1.7rem)">Elsewhere</h2>
+          <p class="section-intro" style="margin-bottom:0.75rem">Find me on:</p>
+          <ul style="margin:0 0 1.5rem;padding-left:1.1rem">
+            <li>Chess on Lichess, as <a href="https://lichess.org/@/pandabamboo">pandabamboo</a>. Challenges welcome.</li>
+            <li>Code on <a href="https://github.com/markjanzer">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-box">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>If you want to use one of my projects, want to talk about an interest, or have thoughts on something I've written, I'd like to hear from you. Tell me what you're thinking about.</p>
+          <p class="email"><a href="mailto:hello@markjanzer.com">hello@markjanzer.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Mark Janzer, San Francisco</span>
+      <a href="https://github.com/markjanzer">GitHub</a>
+      <a href="mailto:hello@markjanzer.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+  </footer>
+</body>
+</html>
