@@ -1,5 +1,5 @@
 ---
-title: "The Linear Isomoprphic Keyboard"
+title: "The Linear Isomorphic Keyboard"
 thumbnail: "/assets/images/projects/project1/thumbnail.jpg"
 technologies: ["Rails", "Turbo", "Stimulus", "PostgreSQL", "TailwindCSS"]
 github_url: ""
