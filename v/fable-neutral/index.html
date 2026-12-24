@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Janzer: software for chess, rankings, music and learning</title>
+<meta name="description" content="Mark Janzer is a software engineer in San Francisco building his own products, including Chess Ascent, ChessTape and LoL Pro Elo. Projects, writing and how to get in touch.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Mark Janzer" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="name" href="#top">Mark Janzer</a>
+    <nav aria-label="Sections">
+      <a href="#writing">Writing</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ OPENING ============ -->
+  <section class="wrap hero" id="top">
+    <div class="hero-text">
+      <p class="label">San Francisco</p>
+      <h1>I’m Mark Janzer. I build software, mostly around chess, rankings, music and learning.</h1>
+      <p class="lede">I was the first engineer at a startup for four years. Now I’m working on my own products, and I’d love to hear from you if you want to use one, share an interest, or have thoughts on something I’ve written.</p>
+    </div>
+
+    <!-- The three things a visitor can do, written like the first moves on a scoresheet. -->
+    <ol class="moves" aria-label="Good places to start">
+      <li>
+        <a href="https://chessascent.com">
+          <span class="verb">Try</span>
+          <span class="what">Chess Ascent<small>Chess puzzles that bring your mistakes back for review</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="/2026/05/06/scaling-the-model-isnt-enough.html">
+          <span class="verb">Read</span>
+          <span class="what">Scaling the model isn’t enough<small>The latest post: a lesson from chess engines</small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:hello@markjanzer.com">
+          <span class="verb">Write</span>
+          <span class="what">hello@markjanzer.com<small>Ideas, feedback and disagreement all welcome</small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ WRITING ============ -->
+  <section class="wrap band" id="writing" aria-labelledby="h-writing">
+    <div class="side">
+      <h2 id="h-writing">Writing</h2>
+      <p class="side-note">Essays on things I’ve been learning.</p>
+      <p class="side-link"><a href="/feed.xml">RSS feed</a></p>
+    </div>
+    <!-- POSTS: newest first. See NOTES.md. -->
+    <ul class="posts">
+      <li>
+        <a href="/2026/05/06/scaling-the-model-isnt-enough.html">
+          <time datetime="2026-05-06">6 May 2026</time>
+          <h3>Scaling the model isn’t enough: A lesson from chess engines</h3>
+          <p>The strongest chess engine in the world runs a small, shallow network and wins by looking further ahead. What that says about where language models are going.</p>
+        </a>
+      </li>
+      <li>
+        <a href="/2026/03/06/youre-a-terrible-game-designer.html">
+          <time datetime="2026-03-06">6 Mar 2026</time>
+          <h3>You’re A Terrible Game Designer</h3>
+          <p>Why so many of us end up better at video games than at piano, and how to design practice you’ll want to play again tomorrow.</p>
+        </a>
+      </li>
+      <li>
+        <a href="/2026/02/19/dont-change-your-life-over-a-burrito.html">
+          <time datetime="2026-02-19">19 Feb 2026</time>
+          <h3>Don’t change your life over a burrito</h3>
+          <p>Did the thought cause the feeling, or did the feeling cause the thought? A small experiment to run before acting on a strong emotion.</p>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="wrap band" id="projects" aria-labelledby="h-projects">
+    <div class="side">
+      <h2 id="h-projects">Projects</h2>
+      <p class="side-note">Some you can use today, some in progress, one from college.</p>
+    </div>
+
+    <div class="projects">
+
+      <!-- LEAD PROJECT: the one with a screenshot. -->
+      <article class="project lead">
+        <a class="shot" href="https://chessascent.com" tabindex="-1" aria-hidden="true">
+          <img src="chess-ascent.jpg" width="1500" height="1130" alt="" loading="lazy">
+        </a>
+        <div class="lead-body">
+          <header>
+            <h3><a href="https://chessascent.com">Chess Ascent</a></h3>
+          </header>
+          <p class="pitch">Chess training that learns from your mistakes.</p>
+          <p>You solve puzzles matched to your level, and the ones you get wrong are saved and come back for review on a spaced-repetition schedule. It rates you with Glicko-2, the same system Lichess uses, and draws on 1.8 million puzzles filtered from Lichess’s open database of 5.6 million.</p>
+          <p class="aside">The screenshot is my own dashboard: puzzle rating 1933, peak 1959.</p>
+          <details>
+            <summary>Why I built it, and how</summary>
+            <p>It combines several of my interests (chess, ranking and spaced repetition) and builds on what I learned from Tidebook and LoL Pro Elo. It’s a full-stack TypeScript monorepo, with tRPC giving end-to-end type safety from database to UI, and a Vue 3 frontend built around an interactive chess board.</p>
+          </details>
+          <p class="tech">Vue 3 · TypeScript · Fastify · tRPC · PostgreSQL · Prisma · better-auth · FSRS · Glicko-2 · Tailwind CSS</p>
+          <p class="go"><a class="btn" href="https://chessascent.com">Try Chess Ascent <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </article>
+
+      <!-- FEATURED PROJECTS: two-column cards. -->
+      <div class="grid">
+
+        <article class="project card">
+          <header>
+            <h3><a href="https://chesstape.com">ChessTape</a></h3>
+            <span class="status">In progress · waitlist open</span>
+          </header>
+          <p class="pitch">Film a game on a real board, get the moves back.</p>
+          <p>Record an over-the-board game on your phone, and a computer vision model reads the board and gives you the PGN, so you can replay, share and analyze it afterwards.</p>
+          <p class="tech">Python · OpenCV · computer vision</p>
+          <p class="go"><a href="https://chesstape.com">Join the waitlist <span aria-hidden="true">↗</span></a></p>
+        </article>
+
+        <article class="project card">
+          <header>
+            <h3><a href="https://www.lolproelo.com/">LoL Pro Elo</a></h3>
+            <span class="status">Launched</span>
+          </header>
+          <p class="pitch">Elo ratings for professional League of Legends teams.</p>
+          <p>Inspired by FiveThirtyEight’s sports rankings. It pulls match data from public APIs and tracks every team’s strength over time, so you can explore historical trends and compare teams across seasons and regions.</p>
+          <details>
+            <summary>The hard part</summary>
+            <p>The Elo model was relatively straightforward. The challenge was data engineering: finding reliable match data, normalizing formats across regions and seasons, and building a pipeline that updates itself from the latest results. That took significant iteration.</p>
+          </details>
+          <p class="tech">Rails · React · PostgreSQL · Chart.js · Sidekiq · TailwindCSS</p>
+          <p class="go"><a href="https://www.lolproelo.com/">See the rankings <span aria-hidden="true">↗</span></a></p>
+        </article>
+
+        <article class="project card">
+          <header>
+            <h3>LoL Champ Recommender</h3>
+            <span class="status">In active development · private</span>
+          </header>
+          <p class="pitch">A draft assistant for League of Legends.</p>
+          <p>A Windows app that follows the draft and recommends the best champion to pick, given the allies and enemies chosen so far. It takes item win rates and team composition into account, and an AI coach then suggests how to build and how to play the game out.</p>
+          <details>
+            <summary>How it’s built</summary>
+            <p>It’s written in Go with Wails, which is like a Go version of Electron. The data comes from a crawler I wrote for the Riot API, and I’ve been studying which items work better together than apart. I use it myself; there’s no public release.</p>
+          </details>
+          <p class="tech">Go · Wails · PostgreSQL · Python · OpenAI API · Riot Games API</p>
+        </article>
+
+        <article class="project card">
+          <header>
+            <h3><a href="https://www.likybd.com/">The Linear Isomorphic Keyboard</a></h3>
+          </header>
+          <p class="pitch">A simpler layout for the piano keyboard.</p>
+          <p>A project where music, design and software meet. I built a physical prototype from 3D-printed components and parts of another keyboard, and I’ve been practicing on both it and a traditional keyboard to see how they compare.</p>
+          <details>
+            <summary>About the site</summary>
+            <p>The site is built with Rails, Turbo and Stimulus, with a lightweight backend for logging and reviewing practice sessions. It’s part journal, part prototype companion, and a way for me to learn by doing, in both music and code.</p>
+          </details>
+          <p class="tech">Rails · Turbo · Stimulus · PostgreSQL · TailwindCSS</p>
+          <p class="go"><a href="https://www.likybd.com/">Visit likybd.com <span aria-hidden="true">↗</span></a></p>
+        </article>
+
+      </div>
+
+      <!-- OTHER PROJECTS: compact rows. -->
+      <h3 class="sub">Also</h3>
+      <ul class="rows">
+        <li class="project row">
+          <div class="row-head">
+            <h4>Tidebook</h4>
+            <span class="status">Runs locally</span>
+          </div>
+          <div class="row-body">
+            <p>A lightweight spaced-repetition flashcard app, inspired by Anki and my desire to actually retain what LLMs were teaching me. At its core is a Go implementation of <a href="https://github.com/open-spaced-repetition/fsrs4anki">the FSRS scheduling algorithm</a>, which I built from scratch.</p>
+            <details>
+              <summary>More</summary>
+              <p>It was my first full web app in Go and an exploration of HTMX and server-first development. Without the opinionated structure of Rails, the biggest challenge was designing the architecture myself: routing, templating and state management. It has no auth yet, and I’m considering open-sourcing it or building on it further.</p>
+            </details>
+            <p class="tech">Golang · HTMX · PostgreSQL · TailwindCSS</p>
+          </div>
+        </li>
+        <li class="project row">
+          <div class="row-head">
+            <h4><a href="https://github.com/markjanzer/rap-analysis">Rap Analysis</a></h4>
+            <span class="status">Archived</span>
+          </div>
+          <div class="row-body">
+            <p>A tool I built in college, on a research grant, for studying the musical structure of rap lyrics. I developed a notation that uses spacing for timing, bold for accents and color for rhyme schemes, and presented the work at a musicology conference in Oregon.</p>
+            <details>
+              <summary>More</summary>
+              <p>The code isn’t great, to say the least, but I’m still proud of the work. If I revisited it I’d rewrite it on a modern stack and explore static analysis of lyrics, and machine learning models that transcribe flow, rhyme and rhythm directly from audio.</p>
+            </details>
+            <p class="tech">Rails · jQuery · <a href="https://github.com/markjanzer/rap-analysis">Code on GitHub</a></p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="next"><span class="status">Coming soon</span> <strong>hone</strong>, a learning app I’m building. You bring your own model, and it builds a curriculum, tutors you through it and tests your understanding. It will live at <a href="https://hone.study">hone.study</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="wrap band" id="about" aria-labelledby="h-about">
+    <div class="side">
+      <h2 id="h-about">About</h2>
+    </div>
+    <div class="about">
+      <div class="bio">
+        <p>I’m a full-stack software engineer with a strong product sense and a bias toward action. I’ve worked as a founding engineer and helped grow early-stage startups, building scalable, user-focused systems from the ground up.</p>
+        <p>I’m based in San Francisco and focused on building my own products.</p>
+        <p>My friends know me for being kind and curious, for always playing devil’s advocate, and for looking up the answer to any question that comes up. That used to mean Google; now it means asking AI.</p>
+        <p>I’m not a picky person, with one exception: Christmas music. It needs to be good, and there is a lot more good pop than good Christmas music.</p>
+      </div>
+
+      <div class="facts">
+        <section aria-labelledby="h-exp">
+          <h3 class="sub" id="h-exp">Experience</h3>
+          <ul class="jobs">
+            <li>
+              <p class="job-title"><strong>Monograph</strong> Founding/Staff Engineer</p>
+              <p class="job-when">Nov 2019 – Oct 2023 · San Francisco / Remote</p>
+              <p>First engineer, helping grow the company from zero to $5M ARR and a Series B raise. Wrote most of the early code (Rails, React, Next.js, Postgres), scaled the engineering team from 1 to 25, and worked closely with leadership on architecture, hiring and high-stakes technical decisions.</p>
+            </li>
+            <li>
+              <p class="job-title"><strong>Dixon &amp; Moe</strong> Software Engineer</p>
+              <p class="job-when">Jun 2016 – Nov 2019 · San Francisco</p>
+              <p>Built custom CMS tools for clients like MIT Media Lab and Zahner (Rails, React). Also contributed to the first version of Monograph’s website builder for architecture firms.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="h-chess">
+          <h3 class="sub" id="h-chess">Over the board</h3>
+          <p>I play on Lichess as <a href="https://lichess.org/@/pandabamboo">pandabamboo</a>, and anyone is welcome to challenge me.</p>
+          <table class="ratings">
+            <caption>Lichess ratings, December 2026</caption>
+            <tbody>
+              <tr><th scope="row">Bullet</th><td class="num">1563</td><td>5,787 games</td></tr>
+              <tr><th scope="row">Blitz</th><td class="num">1805</td><td>3,041 games</td></tr>
+              <tr><th scope="row">Rapid</th><td class="num">1981</td><td>250 games, provisional</td></tr>
+              <tr><th scope="row">Puzzles</th><td class="num">1996</td><td>1,746 puzzles</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="wrap band contact" id="contact" aria-labelledby="h-contact">
+    <div class="side">
+      <h2 id="h-contact">Contact</h2>
+    </div>
+    <div>
+      <p class="big">Your move. <a href="mailto:hello@markjanzer.com">hello@markjanzer.com</a></p>
+      <p class="contact-note">Write if you want to use something I’ve made, if we share an interest and you’d like to trade ideas, or if you have feedback on something I’ve written. I’m focused on my own projects, so I’m not looking for work.</p>
+      <ul class="links">
+        <li><a href="mailto:hello@markjanzer.com">Email</a></li>
+        <li><a href="https://github.com/markjanzer">GitHub</a></li>
+        <li><a href="https://lichess.org/@/pandabamboo">Lichess</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Mark Janzer · San Francisco</p>
+</footer>
+</body>
+</html>
