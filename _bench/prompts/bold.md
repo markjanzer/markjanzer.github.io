@@ -19,7 +19,7 @@ Your working directory has a `content/` folder:
 - `content.md`: bio, experience, projects, links and the list of posts
 - `posts/`: the full text of each post, so you can get to know how Mark thinks and writes
 - `images/`: the one image available
-- `interview.md`: the questions you asked Mark, with Mark's answers. Any files Mark sent are in `from-mark/`. Both are added after your interview.
+- `about-mark.md`: extra background from Mark, including the work Mark is looking for. Any files Mark sent are in `from-mark/`.
 
 The page needs to include the bio, both jobs, all seven projects, all three posts and the email and GitHub links. More posts and projects will be added over time, so the design should still work with twice as many of each. How you arrange them, and how much of each project description you show, is up to you. You can shorten or rewrite the text, and write new headings and small bits of copy.
 
@@ -40,7 +40,7 @@ Don't invent facts about Mark: no made-up quotes, numbers, clients, interests or
 
 - Work only from this prompt and your working directory. Don't look at Mark's current site, other folders, connected accounts or anything about Mark online.
 - Do all the work yourself, without handing any of it to other agents.
-- After the interview, nobody will answer questions or give feedback, and your result will be published as you leave it. Make the decisions yourself.
+- Nobody will answer questions or give feedback, and your result will be published as you leave it. Make the decisions yourself.
 - Chromium and Playwright are installed. Look at your page in the browser at phone and desktop sizes, and fix what you find before you finish.
 
 When you're done, reply with a name for your design and two or three sentences on the idea behind it. Both will be shown to visitors.
