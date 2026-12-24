@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Janzer: software for chess, League of Legends, piano and learning</title>
+<meta name="description" content="Mark Janzer is a software engineer in San Francisco who builds his own products: chess training, esports ratings, a new kind of piano keyboard and more. Try a few of the ideas here.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Mark Janzer" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..700&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="toys.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="name" href="#main">Mark Janzer</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#writing">Writing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="intro wrap">
+  <h1>I’m Mark. I build software for the things I’m trying to get better at: <a class="blue" href="#chess-ascent">chess</a>, <a class="lilac" href="#champ-recommender">League of Legends</a>, <a class="coral" href="#keyboard">piano</a> and <a class="plain" href="#more-projects">remembering things</a>.</h1>
+  <div class="intro-text">
+    <p>I’m a full-stack software engineer in San Francisco with a strong product sense and a bias toward action. I was a founding engineer at Monograph and have helped grow early-stage startups. Now I’m focused on building my own products.</p>
+    <p>I’d love to hear from you if you want to use one, share an interest, or have thoughts on something I’ve written. <a href="mailto:hello@markjanzer.com">hello@markjanzer.com</a></p>
+  </div>
+</section>
+
+<section id="projects" class="wrap" aria-labelledby="projects-h">
+  <h2 id="projects-h">Things I’ve built</h2>
+
+  <div class="projects">
+
+    <article class="project" id="chess-ascent">
+      <div class="panel blue shot">
+        <img src="images/chess-ascent.jpg" width="1400" height="1054" alt="The Chess Ascent dashboard: a puzzle rating of 1933, one position due for review, a mastery progress bar and a rating chart.">
+      </div>
+      <h3>Chess Ascent</h3>
+      <p>Chess training that remembers your mistakes. Solve puzzles matched to your strength, and the ones you miss come back for review until they stick. There are 1.8 million puzzles, picked from Lichess’s open database.</p>
+      <p class="go"><a class="button" href="https://chessascent.com">Try Chess Ascent</a></p>
+      <p class="tech">Vue 3, TypeScript, Fastify, tRPC, PostgreSQL, FSRS, Glicko-2</p>
+    </article>
+
+    <article class="project" id="chesstape">
+      <div class="panel green" data-toy="chess" role="group" aria-label="A chess game with its moves written beside it">
+        <noscript>This panel replays a chess game when JavaScript is on.</noscript>
+      </div>
+      <h3>ChessTape <span class="status">In progress</span></h3>
+      <p>Record an over-the-board game on your phone, and a computer vision model reads the board and writes down the moves. You get a PGN to replay, share and analyze.</p>
+      <p class="go"><a class="button" href="https://chesstape.com">Join the waitlist</a></p>
+      <p class="tech">Python, OpenCV, computer vision</p>
+    </article>
+
+    <article class="project wide" id="keyboard">
+      <div class="panel coral" data-toy="keys" role="group" aria-label="The same chord on a linear keyboard and on a piano">
+        <noscript>This panel is a playable keyboard when JavaScript is on.</noscript>
+      </div>
+      <div class="split">
+        <div>
+          <h3>The Linear Isomorphic Keyboard</h3>
+          <p class="go"><a class="button" href="https://www.likybd.com/">Visit likybd.com</a></p>
+        </div>
+        <div>
+          <p>What if the piano had a simpler layout? I built a prototype from 3D-printed parts and pieces of another keyboard, and I practice on both it and a regular piano to see how they compare. The site logs my practice sessions.</p>
+          <p class="tech">3D printing, Rails, Turbo, Stimulus, PostgreSQL</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="lol-pro-elo">
+      <div class="panel yellow" data-toy="elo" role="group" aria-label="Elo ratings for two made-up teams">
+        <noscript>This panel is an Elo rating demo when JavaScript is on.</noscript>
+      </div>
+      <h3>LoL Pro Elo</h3>
+      <p>Elo ratings for professional League of Legends teams, inspired by FiveThirtyEight’s sports rankings. Follow a team’s strength over time and compare teams across seasons. The math was the easy part. Getting clean match data that updates itself was the hard part.</p>
+      <p class="go"><a class="button" href="https://www.lolproelo.com/">See the ratings</a></p>
+      <p class="tech">Rails, React, PostgreSQL, Chart.js, Sidekiq</p>
+    </article>
+
+    <article class="project" id="champ-recommender">
+      <div class="panel lilac" data-toy="draft" role="group" aria-label="The pick order in a League of Legends draft">
+        <noscript>This panel shows the draft order when JavaScript is on.</noscript>
+      </div>
+      <h3>LoL Champ Recommender <span class="status">In progress</span></h3>
+      <p>A Windows app that follows your draft and recommends the best champion for the allies and enemies picked so far. It weighs item win rates and team composition, then an AI coach suggests how to build and play it out. The data comes from a crawler I wrote for the Riot API.</p>
+      <p class="go">I use it myself. There’s no public release yet.</p>
+      <p class="tech">Go, Wails, PostgreSQL, Python, OpenAI API, Riot Games API</p>
+    </article>
+
+  </div>
+
+  <div class="more" id="more-projects">
+    <article>
+      <h3>Tidebook</h3>
+      <p>A small flashcard app, inspired by Anki and by wanting to keep what LLMs were teaching me. I wrote its scheduler, an implementation of <a href="https://github.com/open-spaced-repetition/fsrs4anki">FSRS</a>, from scratch in Go. It only runs locally for now.</p>
+      <p class="tech">Go, HTMX, PostgreSQL</p>
+    </article>
+    <article>
+      <h3>Rap Analysis</h3>
+      <p>A college research project: a notation for the rhythm, rhyme and accents in a rap verse. I presented it at a musicology conference in Oregon. The <a href="https://github.com/markjanzer/rap-analysis">code</a> isn’t great, to say the least, but I’m still proud of the idea.</p>
+      <p class="tech">Rails, jQuery. Archived</p>
+    </article>
+    <article>
+      <h3>hone <span class="status">Coming soon</span></h3>
+      <p>A learning app where you bring your own model. It builds a curriculum, tutors you through it and tests your understanding. It will live at <a href="https://hone.study">hone.study</a>.</p>
+    </article>
+  </div>
+</section>
+
+<section id="writing" class="wrap" aria-labelledby="writing-h">
+  <div class="section-head">
+    <h2 id="writing-h">Writing</h2>
+    <a href="/feed.xml">RSS feed</a>
+  </div>
+  <ul class="posts">
+    <li>
+      <h3><a href="/2026/05/06/scaling-the-model-isnt-enough.html">Scaling the model isn’t enough: A lesson from chess engines</a></h3>
+      <p>The best chess engine in the world has a neural net I can beat. That says something about where LLMs are going.</p>
+      <time datetime="2026-05-06">May 6, 2026</time>
+    </li>
+    <li>
+      <h3><a href="/2026/03/06/youre-a-terrible-game-designer.html">You’re A Terrible Game Designer</a></h3>
+      <p>I have a degree in music education and I can’t get myself to practice piano. Video games know why.</p>
+      <time datetime="2026-03-06">March 6, 2026</time>
+    </li>
+    <li>
+      <h3><a href="/2026/02/19/dont-change-your-life-over-a-burrito.html">Don’t change your life over a burrito</a></h3>
+      <p>Sometimes the feeling comes first and the thought follows. A small experiment for telling which is which.</p>
+      <time datetime="2026-02-19">February 19, 2026</time>
+    </li>
+  </ul>
+</section>
+
+<section id="work" class="wrap" aria-labelledby="work-h">
+  <h2 id="work-h">Where I’ve worked</h2>
+  <div class="jobs">
+    <article>
+      <h3>Monograph</h3>
+      <p class="role">Founding/Staff Engineer, Nov 2019 – Oct 2023<br>San Francisco / Remote</p>
+      <p>I was the first engineer, and helped the company grow from zero to $5M ARR and a Series B. I wrote most of the early code in Rails, React, Next.js and Postgres, scaled the engineering team from 1 to 25, and worked with leadership on architecture, hiring and the big technical decisions.</p>
+    </article>
+    <article>
+      <h3>Dixon &amp; Moe</h3>
+      <p class="role">Software Engineer, Jun 2016 – Nov 2019<br>San Francisco</p>
+      <p>I built custom CMS tools in Rails and React for clients like MIT Media Lab and Zahner. I also worked on the first version of Monograph’s website builder for architecture firms.</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Write to me</h2>
+      <p>Tell me you want to use something I’ve made, that we’re into the same things, or what I got wrong in a post. I’ve been known to play devil’s advocate, so feel free to do it back.</p>
+      <p class="email"><a href="mailto:hello@markjanzer.com">hello@markjanzer.com</a></p>
+      <p><a href="https://github.com/markjanzer">GitHub</a></p>
+    </div>
+    <div>
+      <h2>Or play me</h2>
+      <p>I’m <a href="https://lichess.org/@/pandabamboo">pandabamboo on Lichess</a>, and anyone is welcome to challenge me. For the best odds, pick bullet.</p>
+      <dl>
+        <div><dt>Bullet</dt><dd>1563</dd></div>
+        <div><dt>Blitz</dt><dd>1805</dd></div>
+        <div><dt>Rapid</dt><dd>1981<span aria-hidden="true">?</span><span class="vh"> provisional</span></dd></div>
+      </dl>
+      <p class="small">Ratings from December 2026. The question mark means provisional.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
