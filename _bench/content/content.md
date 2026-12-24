@@ -43,6 +43,14 @@ Chess Ascent is a personalized chess training app that helps players learn from 
 
 This project combines many of my interests, chess, ranking, and spaced repetition, building on my experience from Tidebook and LolProElo. The full-stack TypeScript monorepo with tRPC provides end-to-end type safety from database to UI, and the Vue 3 frontend integrates a chess board library for interactive puzzle solving.
 
+### ChessTape
+
+- Technologies: Python, OpenCV, computer vision
+- Website: https://chesstape.com
+- Status: in progress, not released yet. It is a separate product from Chess Ascent.
+
+ChessTape turns a video of an over-the-board chess game into the game's moves. You record the game on a phone, and a computer vision model reads the board and gives you the PGN, so you can replay, share and analyze the game afterwards.
+
 ### LoL Pro Elo
 
 - Technologies: Rails, React, PostgreSQL, Chart.js, Sidekiq, TailwindCSS

@@ -21,7 +21,7 @@ Your working directory has a `content/` folder:
 - `images/`: the one image available
 - `interview.md`: the questions you asked Mark, with Mark's answers. Any files Mark sent are in `from-mark/`. Both are added after your interview.
 
-The page needs to include the bio, both jobs, all six projects, all three posts and the email and GitHub links. More posts and projects will be added over time, so the design should still work with twice as many of each. How you arrange them, and how much of each project description you show, is up to you. You can shorten or rewrite the text, and write new headings and small bits of copy.
+The page needs to include the bio, both jobs, all seven projects, all three posts and the email and GitHub links. More posts and projects will be added over time, so the design should still work with twice as many of each. How you arrange them, and how much of each project description you show, is up to you. You can shorten or rewrite the text, and write new headings and small bits of copy.
 
 Don't invent facts about Mark: no made-up quotes, numbers, clients, interests or opinions. If something isn't in `content/`, leave it out. Keep the health details in the burrito post off the homepage.
 
